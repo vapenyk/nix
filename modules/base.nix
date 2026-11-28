@@ -2,6 +2,7 @@
 {
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
+  boot.kernelPackages = pkgs.linuxPackages_latest;
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nix.settings.extra-substituters = [ "https://noctalia.cachix.org" ];
@@ -16,6 +17,9 @@
 
   time.timeZone = lib.mkDefault "Europe/Kyiv";
   i18n.defaultLocale = lib.mkDefault "en_US.UTF-8";
+  programs.zsh.enable = true;
+  programs.starship.enable = true;
+  users.defaultUserShell = pkgs.zsh;
   hardware.enableRedistributableFirmware = true;
   hardware.cpu.intel.updateMicrocode = true;
   hardware.graphics = {
@@ -48,7 +52,7 @@
   '';
 
   environment.systemPackages = with pkgs; [
-    btop curl distrobox fastfetch firefox git intel-gpu-tools jq kitty libva-utils
-    micro mise nano pavucontrol pinentry-curses rbw ripgrep thermald wl-clipboard zed-editor
+    bat btop curl distrobox fastfetch firefox fzf git imv intel-gpu-tools jq just kitty libva-utils
+    micro mpv nano pavucontrol pinentry-curses rbw ripgrep thermald wl-clipboard zed-editor
   ];
 }

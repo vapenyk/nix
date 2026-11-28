@@ -1,8 +1,6 @@
 { pkgs, ... }:
 {
-  imports = [ ./hardware-configuration.nix ./local.nix ];
-
-  networking.hostName = "lavender";
+  imports = [ ./hardware-configuration.nix ];
 
   hardware.cpu.intel.npu.enable = true;
   services.intel-lpmd.enable = true;

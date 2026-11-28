@@ -1,4 +1,4 @@
-{ config, inputs, ... }:
+{ config, inputs, pkgs, ... }:
 {
   imports = [
     inputs.noctalia.nixosModules.default
@@ -16,6 +16,16 @@
   services.oo7.enable = true;
 
   environment.etc."xdg/umbriel/config.toml".source = ../config/umbriel.toml;
+
+  systemd.user.services.xdg-user-dirs = {
+    description = "Update XDG user directories";
+    wantedBy = [ "graphical-session-pre.target" ];
+    before = [ "graphical-session-pre.target" ];
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = "${pkgs.xdg-user-dirs}/bin/xdg-user-dirs-update";
+    };
+  };
 
   xdg.mime.defaultApplications."inode/directory" = [ "dev.noctalia.luciole.desktop" ];
   xdg.portal.extraPortals = [ config.programs.luciole.package ];

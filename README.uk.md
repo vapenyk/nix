@@ -4,44 +4,53 @@
 
 | Профіль | Ноутбук |
 | --- | --- |
-| `ice-lake` | Intel Core i5-1035G4 |
+| `lavender-mist` | Intel Core i5-1035G4 |
 | `lavender` | ASUS Vivobook S 15 S5506MA, Intel Core Ultra 5 125H |
 
-## Швидке встановлення на i5
+## Встановлення на чисту NixOS
 
-1. Завантаж [графічний ISO NixOS для 64-бітних Intel/AMD](https://nixos.org/download/). Завантаж ноутбук із флешки в режимі **UEFI** та вибери **No desktop** у майстрі. Створи користувача з паролем, перезавантажся у встановлену NixOS і увійди в текстовій консолі. Перед встановленням переглянь примітки про диск і мережу нижче.
-2. На цільовому ноутбуці клонуй репозиторій і підготуй його профіль. Для i5 використовуй `ice-lake`, для Vivobook — `lavender`.
-
-   ```sh
-   nix-shell -p git --run 'git clone https://github.com/vapenyk/nix.git ~/nix'
-   cd ~/nix
-   host=ice-lake
-   cp --update=none /etc/nixos/hardware-configuration.nix "hosts/$host/"
-   cp --update=none hosts/local.example.nix "hosts/$host/local.nix"
-   grep -n 'stateVersion\|users.users' /etc/nixos/configuration.nix
-   nano "hosts/$host/local.nix"
-   ```
-
-   У `local.nix` заміни `YOUR_USERNAME` своїм логіном і перенеси точне значення `system.stateVersion` з `/etc/nixos/configuration.nix`. Кожному ноутбуку потрібен власний файл обладнання.
-
-3. Збери конфіг і підготуй нове покоління для наступного завантаження. Друга команда виконається лише після успішної збірки.
+1. Завантаж [графічний інсталятор NixOS](https://nixos.org/download/) у режимі **UEFI**. Вибери **No desktop**, створи користувача, перезавантажся та увійди в текстовій консолі.
+2. На Vivobook виконай команду нижче. Для i5 заміни останній аргумент на `lavender-mist`.
 
    ```sh
-   sudo env NIX_CONFIG='experimental-features = nix-command flakes' nixos-rebuild build --flake "path:$PWD#$host" &&
-   sudo env NIX_CONFIG='experimental-features = nix-command flakes' nixos-rebuild boot --flake "path:$PWD#$host"
+   nix-shell -p git --run 'git clone https://github.com/vapenyk/nix.git ~/nix && bash ~/nix/scripts/bootstrap.sh lavender'
    ```
 
-4. Перезавантажся лише після успішного завершення попереднього кроку.
+   Скрипт копіює конфіг обладнання цього ноутбука, записує дані користувача в `hosts/<host>/local.nix` і готує нове покоління. Якщо не вдається прочитати встановлене значення `system.stateVersion`, скрипт попросить ввести його. Якщо збірка після клонування не вдалася, повтори `bash ~/nix/scripts/bootstrap.sh lavender`. Наявні локальні файли зберігаються.
+3. Після успішного завершення скрипту виконай `sudo reboot`.
 
-   ```sh
-   sudo reboot
-   ```
+### Перейменування вже встановленої системи на i5
 
-   `nix-shell` тимчасово надає Git для клонування на щойно встановленій системі. Префікс `path:` дає Nix доступ до двох файлів цього ноутбука, які Git ігнорує.
+Якщо поточна система ще називається `ice-lake`, новий профіль має назву `lavender-mist`. Збережи конфіг обладнання та дані користувача цього ноутбука в `hosts/lavender-mist/`. Якщо твій `local.nix` має старий формат модуля, скористайся [локальним шаблоном](hosts/local.example.nix). Підготуй нове покоління та перезавантажся після успіху.
+
+```sh
+bash ~/nix/scripts/nixos.sh boot lavender-mist && sudo reboot
+```
 
 ## Після входу
 
-Вибери **Umbriel** у Noctalia Greeter. **Super+Enter** відкриває Kitty. У терміналі перевір звук і контейнери та додай Flathub:
+Вибери **Umbriel** у Noctalia Greeter та відкрий Kitty через **Super+Enter**. Активуй пакети користувача для цього ноутбука:
+
+```sh
+cd ~/nix
+just home
+```
+
+Якщо Home Manager повідомить про конфлікт, перевір `nix profile list` і видали вказані дублікати перед повторною спробою. Логіни на ноутбуках можуть відрізнятися, а список пакетів у [home.nix](home.nix) спільний. Особистими дотфайлами керуй окремо. Робочий стіл запускає `xdg-user-dirs-update` на початку сеансу.
+
+### Повсякденні команди
+
+Запускай їх із `~/nix`. Профіль визначається за іменем ноутбука. Під час переходу можна вказати його явно, наприклад `just boot lavender-mist`.
+
+| Команда | Дія |
+| --- | --- |
+| `just` | Показати доступні команди. |
+| `just build` | Зібрати системну конфігурацію для перевірки. |
+| `just switch` | Застосувати системну конфігурацію. |
+| `just boot` | Підготувати систему до наступного завантаження. |
+| `just home` | Застосувати пакети користувача без `sudo`. |
+
+У терміналі перевір роботу компонентів робочого столу:
 
 ```sh
 systemctl --user status noctalia pipewire wireplumber
@@ -54,7 +63,7 @@ flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flath
 
 - Зроби резервну копію файлів і перевір цільовий диск перед зміною розділів. Цей конфіг використовує **systemd-boot** з EFI-розділом у `/boot` та вимкненим Secure Boot. Після першого входу перевір точку монтування командою `findmnt /boot`. Якщо EFI-розділ змонтовано деінде, адаптуй параметри завантаження перед збіркою.
 - Перед клонуванням і збіркою перевір, чи є інтернет у встановленій системі. Якщо підключаєшся до Wi-Fi через NetworkManager, запусти `nmtui` у текстовій консолі.
-- За потреби перенеси з конфігу встановленої системи нестандартні налаштування UID, шифрування, точок монтування, розкладки та завантаження.
+- За потреби перенеси з конфігу встановленої системи додаткові групи користувача, налаштування шифрування, точок монтування, розкладки та завантаження.
 - Якщо екран входу або робочий стіл не запускається, затисни **Space** під час завантаження та вибери попереднє покоління в systemd-boot. **Ctrl+Alt+F3** відкриває текстову консоль.
 
 ## Що встановлюють обидва профілі
@@ -73,7 +82,7 @@ flatpak install --user flathub app.zen_browser.zen
 
 Для Helium завантаж x86_64 AppImage з [офіційних релізів Helium для Linux](https://github.com/imputnet/helium-linux/releases). Зроби файл виконуваним командою `chmod +x ./helium-*-x86_64.AppImage` і відкрий його в Luciole. Підтримка AppImage ввімкнена в обох профілях. Щоб оновити Helium, заміни файл новою версією.
 
-`wl-copy` і `wl-paste` входять до пакета `wl-clipboard`, який уже є в `environment.systemPackages` у [modules/base.nix](modules/base.nix). Додавай інші пакети з Nixpkgs у цей список для обох ноутбуків або в `environment.systemPackages` у `local.nix` для одного. Застосуй зміну з папки проєкту командою `sudo nixos-rebuild switch --flake "path:$PWD#$host"`, задавши `host` як вище.
+`wl-copy` і `wl-paste` входять до пакета `wl-clipboard`, який уже є в `environment.systemPackages` у [modules/base.nix](modules/base.nix). Додавай спільні пакети до [modules/base.nix](modules/base.nix), пакети одного ноутбука до `nixos.environment.systemPackages` у його `local.nix`, а пакети користувача до [home.nix](home.nix). Застосуй зміни через `just switch` або `just home` відповідно.
 
 ## Homebrew
 

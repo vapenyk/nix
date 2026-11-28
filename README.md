@@ -4,44 +4,53 @@
 
 | Flake profile | Laptop |
 | --- | --- |
-| `ice-lake` | Intel Core i5-1035G4 |
+| `lavender-mist` | Intel Core i5-1035G4 |
 | `lavender` | ASUS Vivobook S 15 S5506MA, Intel Core Ultra 5 125H |
 
-## Quick start on the i5
+## Install on a fresh NixOS system
 
-1. Download the [NixOS Graphical ISO for 64-bit Intel/AMD](https://nixos.org/download/). Boot the USB in **UEFI mode** and choose **No desktop** in the installer. Create a user with a password, then reboot into NixOS and sign in at the text console. See the disk and network notes below before installing.
-2. On the target laptop, clone this repository and prepare its profile. Use `ice-lake` for the i5 or `lavender` for the Vivobook.
-
-   ```sh
-   nix-shell -p git --run 'git clone https://github.com/vapenyk/nix.git ~/nix'
-   cd ~/nix
-   host=ice-lake
-   cp --update=none /etc/nixos/hardware-configuration.nix "hosts/$host/"
-   cp --update=none hosts/local.example.nix "hosts/$host/local.nix"
-   grep -n 'stateVersion\|users.users' /etc/nixos/configuration.nix
-   nano "hosts/$host/local.nix"
-   ```
-
-   Replace `YOUR_USERNAME` with your login name and copy the exact `system.stateVersion` value from `/etc/nixos/configuration.nix`. Each laptop needs its own hardware file.
-
-3. Build the configuration and stage it for the next boot. The second command runs only if the build succeeds.
+1. Boot the [graphical NixOS installer](https://nixos.org/download/) in **UEFI mode**. Choose **No desktop**, create your user, then reboot and sign in at the text console.
+2. Run the command below on the Vivobook. For the i5, replace the last argument with `lavender-mist`.
 
    ```sh
-   sudo env NIX_CONFIG='experimental-features = nix-command flakes' nixos-rebuild build --flake "path:$PWD#$host" &&
-   sudo env NIX_CONFIG='experimental-features = nix-command flakes' nixos-rebuild boot --flake "path:$PWD#$host"
+   nix-shell -p git --run 'git clone https://github.com/vapenyk/nix.git ~/nix && bash ~/nix/scripts/bootstrap.sh lavender'
    ```
 
-4. Reboot only after the previous step finishes successfully.
+   The script copies this laptop’s hardware configuration, records your installer account in `hosts/<host>/local.nix`, and stages the new system. If it cannot read the installed `system.stateVersion`, it asks for the exact value. If the build fails after cloning, retry with `bash ~/nix/scripts/bootstrap.sh lavender`. Existing local files are kept.
+3. When the script reports success, run `sudo reboot`.
 
-   ```sh
-   sudo reboot
-   ```
+### Rename an existing i5 installation
 
-   `nix-shell` makes Git available for the clone on a fresh install. The `path:` prefix lets Nix read the two machine-specific files even though Git ignores them.
+If the installed system still reports `ice-lake`, the new profile is `lavender-mist`. Keep this laptop’s hardware configuration and local account settings in `hosts/lavender-mist/`. Use [the local template](hosts/local.example.nix) if you have an older module-style `local.nix`. Stage the renamed generation and reboot after success.
+
+```sh
+bash ~/nix/scripts/nixos.sh boot lavender-mist && sudo reboot
+```
 
 ## First login
 
-Select **Umbriel** in Noctalia Greeter. **Super+Enter** opens Kitty with the default Umbriel bindings. Check the stack from the desktop terminal:
+Select **Umbriel** in Noctalia Greeter and open Kitty with **Super+Enter**. Build and activate the user packages for this laptop:
+
+```sh
+cd ~/nix
+just home
+```
+
+If Home Manager reports a conflict, check `nix profile list` and remove the explicitly listed duplicate packages before retrying. The two laptops can use different logins and share the list in [home.nix](home.nix). Keep personal dotfiles in your usual setup. The desktop runs `xdg-user-dirs-update` at session startup.
+
+### Daily commands
+
+Run these from `~/nix`. Commands select the profile by hostname. During migration, pass a name explicitly, for example `just boot lavender-mist`.
+
+| Command | Action |
+| --- | --- |
+| `just` | List available commands. |
+| `just build` | Build the system configuration for a check. |
+| `just switch` | Apply the system configuration. |
+| `just boot` | Stage the system for the next boot. |
+| `just home` | Apply user packages without `sudo`. |
+
+Check the desktop stack from your terminal:
 
 ```sh
 systemctl --user status noctalia pipewire wireplumber
@@ -54,7 +63,7 @@ flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flath
 
 - Back up existing files and confirm the target disk before changing partitions. This configuration uses **systemd-boot** with the EFI partition mounted at `/boot` and Secure Boot disabled. After the first login, check the mount with `findmnt /boot`. If the EFI partition is mounted elsewhere, adapt the boot settings before rebuilding.
 - Make sure the installed system has internet access before cloning and building. If you use Wi-Fi with NetworkManager, run `nmtui` from the text console.
-- Carry over any custom UID, encryption, mounts, keyboard layout, or boot settings from the installer configuration as needed.
+- Carry over any custom account groups, encryption, mounts, keyboard layout, or boot settings from the installer configuration as needed.
 - If the greeter or desktop fails, hold **Space** during boot and select the previous generation in systemd-boot. **Ctrl+Alt+F3** opens a text console.
 
 ## What both profiles install
@@ -73,7 +82,7 @@ flatpak install --user flathub app.zen_browser.zen
 
 For Helium, download the x86_64 AppImage from the [official Helium Linux releases](https://github.com/imputnet/helium-linux/releases). Make it executable with `chmod +x ./helium-*-x86_64.AppImage` and open it in Luciole. Both profiles enable AppImage execution. Replacing the downloaded file with a new release updates Helium.
 
-`wl-copy` and `wl-paste` come from `wl-clipboard`, already in `environment.systemPackages` in [modules/base.nix](modules/base.nix). Add other Nixpkgs tools to that list for both laptops, or use `environment.systemPackages = [ pkgs.<package> ];` in a host's `local.nix` for that laptop alone. Apply changes with `sudo nixos-rebuild switch --flake "path:$PWD#$host"` from the project directory with `host` set as above.
+`wl-copy` and `wl-paste` come from `wl-clipboard`, already in `environment.systemPackages` in [modules/base.nix](modules/base.nix). Add shared packages to [modules/base.nix](modules/base.nix), per-laptop packages to `nixos.environment.systemPackages` in that laptop’s `local.nix`, or user packages to [home.nix](home.nix). Apply with `just switch` or `just home` as appropriate.
 
 ## Homebrew in Distrobox
 

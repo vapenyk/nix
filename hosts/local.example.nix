@@ -1,11 +1,9 @@
-{ ... }:
 {
-  # Keep the username and stateVersion from the installed system.
-  users.users.YOUR_USERNAME = {
-    isNormalUser = true;
-    extraGroups = [ "wheel" "networkmanager" ];
-  };
+  username = "YOUR_USERNAME";
+  homeDirectory = "/home/YOUR_USERNAME";
+  uid = 1000;
+  stateVersion = "26.05"; # Use the installed system's value.
 
-  # Replace this with the exact value from /etc/nixos/configuration.nix.
-  system.stateVersion = "26.05";
+  # Add machine-local NixOS options inside this module if needed.
+  nixos = {};
 }
