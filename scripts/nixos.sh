@@ -22,9 +22,6 @@ fi
 
 cd -- "$repo"
 args=(--flake "path:$repo#$host")
-if [[ ${NIX_BOOTSTRAP_ACCEPT_FLAKE_CONFIG:-0} == 1 ]]; then
-  args+=(--accept-flake-config)
-fi
 if [[ $host == lavender-mist ]]; then
   args+=(--max-jobs 1 --cores 4)
 fi
@@ -33,5 +30,14 @@ if [[ $action == build ]]; then
   exec env NIX_CONFIG='experimental-features = nix-command flakes' \
     nixos-rebuild "${args[@]}" "$action"
 fi
-exec sudo env NIX_CONFIG='experimental-features = nix-command flakes' \
+nix_config='experimental-features = nix-command flakes'
+if [[ ${NIX_BOOTSTRAP_CACHE:-0} == 1 ]]; then
+  nix_config=$(nix --extra-experimental-features nix-command eval --raw \
+    --file "$repo/modules/nix-settings.nix" --apply '
+      settings: builtins.concatStringsSep "\n" (map
+        (name: name + " = " + builtins.concatStringsSep " " settings.${name})
+        (builtins.attrNames settings))
+    ')
+fi
+exec sudo env NIX_CONFIG="$nix_config" \
   nixos-rebuild "${args[@]}" "$action"

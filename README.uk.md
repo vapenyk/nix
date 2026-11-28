@@ -33,7 +33,9 @@ just home
 
 Група `link` створює посилання на конфіг Umbriel у `~/.config`. Група `copy` копіює початкові налаштування дисплеїв Umbriel, mpv, imv, rbw і WirePlumber. Щоб переглянути зміни, виконай `./dotfiles/dots check`. Вийди із сеансу й увійди знову, щоб підхопити нові налаштування.
 
-Налаштування дисплеїв кожного ноутбука зберігаються в `~/.config/umbriel/outputs.toml`. Щоб редагувати їх із Noctalia, додай `umbrielDisplays = true;` до `hosts/<host>/local.nix`, виконай `just home`, а потім додай віджет Umbriel Displays на панель або відкрий налаштування командою `noctalia msg panel-toggle prponkshe/umbriel-displays:panel`.
+Підказку з комбінаціями клавіш при вході вимкнено.
+
+Налаштування дисплеїв кожного ноутбука зберігаються в `~/.config/umbriel/outputs.toml`. Щоб редагувати їх із Noctalia, додай `home.umbrielDisplays = true;` до `hosts/<host>/default.nix`, виконай `just home`, а потім додай віджет Umbriel Displays на панель або відкрий налаштування командою `noctalia msg panel-toggle prponkshe/umbriel-displays:panel`.
 
 ### Повсякденні команди
 
@@ -69,7 +71,11 @@ podman info
 
 ## Графіка та Ollama на Vivobook
 
-Профіль `lavender` вибирає драйвер `xe` для графіки Intel з PCI ID `7d55`. Він також запускає `ollama-vulkan` під час завантаження на `127.0.0.1:11434` з підтримкою інтегрованої графіки та довжиною контексту 32560 токенів за замовчуванням. Моделі завантажуй окремо командою `ollama pull <model>`. Налаштування зберігаються у [профілі Vivobook](hosts/lavender/default.nix).
+Профіль `lavender` вибирає драйвер `xe` для графіки Intel з PCI ID `7d55`. Він також запускає `ollama-vulkan` під час завантаження на `127.0.0.1:11434` з підтримкою інтегрованої графіки та довжиною контексту 32560 токенів за замовчуванням. Моделі завантажуй окремо командою `ollama pull <model>`. [Профіль Vivobook](hosts/lavender/default.nix) підключає [модуль Ollama](modules/ai.nix).
+
+## Ігри та віртуальні машини
+
+Профіль `lavender` підключає [ігровий модуль](modules/gaming.nix) зі Steam, Gamescope і MangoHud та [модуль віртуалізації](modules/virtualization.nix) із vm-curator і QEMU. У майстрі віртуальної машини вибери User/SLIRP або Passt. Профіль Windows 11 вмикає UEFI та використовує swtpm для TPM 2.0. Для режиму SPICE-app використовується virt-viewer.
 
 ## Браузери та консольні утиліти
 
@@ -79,7 +85,7 @@ Firefox, ripgrep (`rg`) та `jq` встановлюються як систем
 
 Для Helium завантаж x86_64 AppImage з [офіційних релізів Helium для Linux](https://github.com/imputnet/helium-linux/releases). Зроби файл виконуваним командою `chmod +x ./helium-*-x86_64.AppImage` і відкрий його в Luciole. Підтримка AppImage ввімкнена в обох профілях. Щоб оновити Helium, заміни файл новою версією.
 
-`wl-copy` і `wl-paste` входять до пакета `wl-clipboard`, який уже є в `environment.systemPackages` у [modules/base.nix](modules/base.nix). Додавай спільні пакети до [modules/base.nix](modules/base.nix), пакети одного ноутбука до `nixos.environment.systemPackages` у його `local.nix`, а пакети користувача до [home.nix](home.nix). Застосуй зміни через `just switch` або `just home` відповідно.
+`wl-copy` і `wl-paste` входять до пакета `wl-clipboard`, який уже є в `environment.systemPackages` у [modules/base.nix](modules/base.nix). Додавай спільні пакети до [modules/base.nix](modules/base.nix), пакети одного ноутбука до `nixos.environment.systemPackages` у його `default.nix`, а пакети користувача до [home.nix](home.nix). Застосуй зміни через `just switch` або `just home` відповідно.
 
 ## Homebrew
 
@@ -103,14 +109,14 @@ exit
 
 Noctalia, Umbriel і Luciole відстежують свої гілки `cachix`. Точні ревізії зафіксовані у `flake.lock`. Щоб оновити лише ці три компоненти, виконай `nix flake update noctalia umbriel luciole` і перевір збірку перед підготовкою нового покоління. Greeter береться із зафіксованого Nixpkgs. Перенось файл блокування разом із конфігом.
 
-Виконай `just update && just switch`, щоб оновити Nixpkgs із `nixos-unstable` і відразу застосувати нове покоління системи. Команда `just update && just boot` підготує його до наступного перезавантаження. `just home` оновить пакети Home Manager із тієї ж ревізії. Для оновлення другого ноутбука до цієї ревізії закоміть і відправ `flake.lock`, потім завантаж зміни на другому ноутбуці й виконай `just switch`.
+Виконай `just update && just switch`, щоб оновити Nixpkgs із `nixos-26.11` і відразу застосувати нове покоління системи. Команда `just update && just boot` підготує його до наступного перезавантаження. `just home` оновить пакети Home Manager із тієї ж ревізії. Для оновлення другого ноутбука до цієї ревізії закоміть і відправ `flake.lock`, потім завантаж зміни на другому ноутбуці й виконай `just switch`.
 
 ### Зміна URL або ключа підпису Cachix
 
-Звичайні збірки використовують URL кешу й публічний ключ зі встановленої системи. Якщо Noctalia змінить URL Cachix або ключ підпису, онови відповідні значення у [flake.nix](flake.nix) та [modules/base.nix](modules/base.nix). Потім виконай на кожному ноутбуці один раз:
+Звичайні збірки використовують URL кешу й публічний ключ зі встановленої системи. Якщо Noctalia змінить URL Cachix або ключ підпису, онови відповідні значення у [modules/nix-settings.nix](modules/nix-settings.nix). Потім виконай на кожному ноутбуці один раз:
 
 ```sh
-NIX_BOOTSTRAP_ACCEPT_FLAKE_CONFIG=1 just switch
+NIX_BOOTSTRAP_CACHE=1 just switch
 ```
 
-Для цієї збірки будуть використані оновлені налаштування кешу з flake. Після перемикання демон Nix використовуватиме оновлені системні налаштування, і можна знову запускати звичайний `just switch`.
+Для цієї збірки будуть використані оновлені налаштування кешу під час збірки від root. Після перемикання демон Nix використовуватиме оновлені системні налаштування, і можна знову запускати звичайний `just switch`.

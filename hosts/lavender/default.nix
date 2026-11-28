@@ -1,46 +1,29 @@
-{ lib, pkgs, ... }:
 {
-  imports = [ ./hardware-configuration.nix ];
+  home.umbrielDisplays = true;
 
-  boot.kernelParams = [
-    "i915.force_probe=!7d55"
-    "xe.force_probe=7d55"
-  ];
+  nixos =
+    { pkgs, ... }:
+    {
+      imports = [
+        ./hardware-configuration.nix
+        ../../modules/ai.nix
+        ../../modules/desktop.nix
+        ../../modules/gaming.nix
+        ../../modules/virtualization.nix
+      ];
 
-  hardware.cpu.intel.npu.enable = true;
-  services.intel-lpmd.enable = true;
+      boot.kernelParams = [
+        "i915.force_probe=!7d55"
+        "xe.force_probe=7d55"
+      ];
 
-  nixpkgs.config.allowUnfreePredicate =
-    pkg:
-    builtins.elem (lib.getName pkg) [
-      "steam"
-      "steam-unwrapped"
-    ];
-  programs.steam = {
-    enable = true;
-    extraPackages = with pkgs; [
-      gamescope
-      mangohud
-    ];
-  };
-  programs.gamescope.enable = true;
+      hardware.cpu.intel.npu.enable = true;
+      services.intel-lpmd.enable = true;
 
-  services.ollama = {
-    enable = true;
-    package = pkgs.ollama-vulkan;
-    environmentVariables = {
-      OLLAMA_VULKAN = "1";
-      OLLAMA_IGPU_ENABLE = "1";
-      OLLAMA_CONTEXT_LENGTH = "32560";
+      hardware.graphics.extraPackages = with pkgs; [
+        intel-compute-runtime
+        vpl-gpu-rt
+      ];
+      environment.systemPackages = [ pkgs.libvpl ];
     };
-  };
-
-  hardware.graphics.extraPackages = with pkgs; [
-    intel-compute-runtime
-    vpl-gpu-rt
-  ];
-  environment.systemPackages = with pkgs; [
-    libvpl
-    mangohud
-  ];
 }

@@ -1,28 +1,9 @@
-{ lib, pkgs, umbrielDisplaysSource ? null, ... }:
+{ pkgs, ... }:
 
 {
   home.stateVersion = "26.05";
 
   programs.home-manager.enable = true;
-
-  xdg.configFile."noctalia/plugins-nix.toml" = lib.mkIf (umbrielDisplaysSource != null) {
-    text = ''
-      [plugins]
-      enabled = ["prponkshe/umbriel-displays"]
-
-      [[plugins.source]]
-      name = "official"
-      kind = "git"
-      location = "https://github.com/noctalia-dev/official-plugins"
-      enabled = true
-
-      [[plugins.source]]
-      name = "community"
-      kind = "path"
-      location = "${umbrielDisplaysSource}"
-      enabled = true
-    '';
-  };
 
   services.flatpak = {
     enable = true;

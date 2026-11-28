@@ -1,9 +1,15 @@
-{ ... }:
 {
-  imports = [ ./hardware-configuration.nix ];
+  home.umbrielDisplays = false;
 
-  nix.settings = {
-    max-jobs = 1;
-    cores = 4;
+  nixos = {
+    imports = [
+      ./hardware-configuration.nix
+      ../../modules/desktop.nix
+    ];
+
+    nix.settings = {
+      max-jobs = 1;
+      cores = 4;
+    };
   };
 }

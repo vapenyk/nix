@@ -1,15 +1,8 @@
 {
   description = "Noctalia on two Intel laptops";
 
-  nixConfig = {
-    extra-substituters = [ "https://noctalia.cachix.org" ];
-    extra-trusted-public-keys = [
-      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
-    ];
-  };
-
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     nix-flatpak.url = "github:gmodena/nix-flatpak/latest";
@@ -31,6 +24,7 @@
       ];
       hostDirectory = host: ./hosts + "/${host}";
       localFile = host: hostDirectory host + "/local.nix";
+      hostConfig = host: import (hostDirectory host + "/default.nix");
       mkHome =
         host:
         let
@@ -38,11 +32,12 @@
         in
         inputs.home-manager.lib.homeManagerConfiguration {
           pkgs = nixpkgs.legacyPackages.x86_64-linux;
-          extraSpecialArgs.umbrielDisplaysSource =
-            if local.umbrielDisplays or false then inputs.noctalia-community-plugins else null;
+          extraSpecialArgs = { inherit inputs; };
           modules = [
             inputs.nix-flatpak.homeManagerModules.nix-flatpak
             ./home.nix
+            ./modules/home/umbriel-displays.nix
+            (hostConfig host).home
             {
               home.username = local.username;
               home.homeDirectory = local.homeDirectory;
@@ -56,8 +51,7 @@
           specialArgs = { inherit inputs; };
           modules = [
             ./modules/base.nix
-            ./modules/desktop.nix
-            (hostDirectory host + "/default.nix")
+            (hostConfig host).nixos
             (
               { ... }:
               let

@@ -6,6 +6,7 @@
 files = ["noctalia.toml", "outputs.toml"]
 
 [general]
+show_cheatsheet = false
 xwayland_native_resolution = true
 
 [layout]

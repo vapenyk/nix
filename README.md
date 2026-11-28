@@ -31,9 +31,9 @@ just home
 
 If Home Manager reports a conflict, check `nix profile list` and remove the explicitly listed duplicate packages before retrying. The two laptops can use different logins and share the list in [home.nix](home.nix). The desktop runs `xdg-user-dirs-update` at session startup.
 
-The `link` group symlinks Umbriel’s config into `~/.config`. The `copy` group seeds settings for Umbriel displays, mpv, imv, rbw, and WirePlumber. To preview changes, run `./dotfiles/dots check`. Log out and back in to pick up the new session settings.
+The `link` group symlinks Umbriel’s config into `~/.config`. The `copy` group seeds settings for Umbriel displays, mpv, imv, rbw, and WirePlumber. To preview changes, run `./dotfiles/dots check`. Log out and back in to pick up the new session settings. The keyboard shortcut guide is hidden at login.
 
-Adjust each laptop’s display settings in `~/.config/umbriel/outputs.toml`. To edit them from Noctalia, set `umbrielDisplays = true;` in `hosts/<host>/local.nix`, run `just home`, then add the Umbriel Displays bar widget or open the panel with `noctalia msg panel-toggle prponkshe/umbriel-displays:panel`.
+Adjust each laptop’s display settings in `~/.config/umbriel/outputs.toml`. To edit them from Noctalia, set `home.umbrielDisplays = true;` in `hosts/<host>/default.nix`, run `just home`, then add the Umbriel Displays bar widget or open the panel with `noctalia msg panel-toggle prponkshe/umbriel-displays:panel`.
 
 ### Daily commands
 
@@ -69,7 +69,11 @@ Both profiles use the standard Intel kernel drivers and Mesa, with Intel VA-API 
 
 ## Vivobook graphics and Ollama
 
-The `lavender` profile selects the `xe` driver for the Intel GPU with PCI ID `7d55`. It also runs `ollama-vulkan` at startup on `127.0.0.1:11434`, with integrated GPU support enabled and a default context length of 32560 tokens. Download models separately with `ollama pull <model>`. These settings live in the [Vivobook profile](hosts/lavender/default.nix).
+The `lavender` profile selects the `xe` driver for the Intel GPU with PCI ID `7d55`. It also runs `ollama-vulkan` at startup on `127.0.0.1:11434`, with integrated GPU support enabled and a default context length of 32560 tokens. Download models separately with `ollama pull <model>`. The [Vivobook profile](hosts/lavender/default.nix) imports the [Ollama module](modules/ai.nix).
+
+## Games and virtual machines
+
+The `lavender` profile imports [gaming](modules/gaming.nix) for Steam, Gamescope, and MangoHud and [virtualization](modules/virtualization.nix) for vm-curator and QEMU. Choose User/SLIRP or Passt in the VM wizard. The Windows 11 profile enables UEFI and uses swtpm for TPM 2.0. Use virt-viewer for the SPICE-app display mode.
 
 ## Browsers and command-line tools
 
@@ -79,7 +83,7 @@ Firefox, ripgrep (`rg`), and `jq` are installed system-wide on both laptops.
 
 For Helium, download the x86_64 AppImage from the [official Helium Linux releases](https://github.com/imputnet/helium-linux/releases). Make it executable with `chmod +x ./helium-*-x86_64.AppImage` and open it in Luciole. Both profiles enable AppImage execution. Replacing the downloaded file with a new release updates Helium.
 
-`wl-copy` and `wl-paste` come from `wl-clipboard`, already in `environment.systemPackages` in [modules/base.nix](modules/base.nix). Add shared packages to [modules/base.nix](modules/base.nix), per-laptop packages to `nixos.environment.systemPackages` in that laptop’s `local.nix`, or user packages to [home.nix](home.nix). Apply with `just switch` or `just home` as appropriate.
+`wl-copy` and `wl-paste` come from `wl-clipboard`, already in `environment.systemPackages` in [modules/base.nix](modules/base.nix). Add shared packages to [modules/base.nix](modules/base.nix), per-laptop packages to `nixos.environment.systemPackages` in that laptop’s `default.nix`, or user packages to [home.nix](home.nix). Apply with `just switch` or `just home` as appropriate.
 
 ## Homebrew in Distrobox
 
@@ -109,14 +113,14 @@ See [Homebrew on Linux](https://docs.brew.sh/Homebrew-on-Linux) for details. Use
 
 Noctalia, Umbriel, and Luciole track their upstream `cachix` branches. The exact revisions are pinned in `flake.lock`. To update just those three inputs, run `nix flake update noctalia umbriel luciole`, then build before staging a new boot generation. Greeter comes from the pinned Nixpkgs. Keep the lock file when copying the stack between laptops.
 
-Run `just update && just switch` to update Nixpkgs from `nixos-unstable` and apply the new system generation immediately. Use `just update && just boot` to stage it for the next reboot. Run `just home` to update Home Manager packages from the same revision. To use that revision on the other laptop, commit and push `flake.lock`, then pull it there and run `just switch`.
+Run `just update && just switch` to update Nixpkgs from `nixos-26.11` and apply the new system generation immediately. Use `just update && just boot` to stage it for the next reboot. Run `just home` to update Home Manager packages from the same revision. To use that revision on the other laptop, commit and push `flake.lock`, then pull it there and run `just switch`.
 
 ### Changing the Cachix URL or signing key
 
-Routine builds use the cache URL and public key from the installed system. If Noctalia changes its Cachix URL or signing key, update the corresponding values in both [flake.nix](flake.nix) and [modules/base.nix](modules/base.nix). Then run this once on each laptop:
+Routine builds use the cache URL and public key from the installed system. If Noctalia changes its Cachix URL or signing key, update the corresponding values in [modules/nix-settings.nix](modules/nix-settings.nix). Then run this once on each laptop:
 
 ```sh
-NIX_BOOTSTRAP_ACCEPT_FLAKE_CONFIG=1 just switch
+NIX_BOOTSTRAP_CACHE=1 just switch
 ```
 
-This uses the updated cache settings from the flake for that rebuild. After the switch, the Nix daemon uses the updated system settings and you can return to plain `just switch`.
+This passes the updated cache settings to the privileged rebuild. After the switch, the Nix daemon uses the updated system settings and you can return to plain `just switch`.
