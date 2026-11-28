@@ -31,7 +31,9 @@ just home
 
 If Home Manager reports a conflict, check `nix profile list` and remove the explicitly listed duplicate packages before retrying. The two laptops can use different logins and share the list in [home.nix](home.nix). The desktop runs `xdg-user-dirs-update` at session startup.
 
-The `link` group symlinks Umbriel’s config into `~/.config`. The `copy` group seeds settings for mpv, imv, rbw, and WirePlumber. To preview changes, run `./dotfiles/dots check`. Log out and back in to pick up the new session settings.
+The `link` group symlinks Umbriel’s config into `~/.config`. The `copy` group seeds settings for Umbriel displays, mpv, imv, rbw, and WirePlumber. To preview changes, run `./dotfiles/dots check`. Log out and back in to pick up the new session settings.
+
+Adjust each laptop’s display settings in `~/.config/umbriel/outputs.toml`. To edit them from Noctalia, set `umbrielDisplays = true;` in `hosts/<host>/local.nix`, run `just home`, then add the Umbriel Displays bar widget or open the panel with `noctalia msg panel-toggle prponkshe/umbriel-displays:panel`.
 
 ### Daily commands
 

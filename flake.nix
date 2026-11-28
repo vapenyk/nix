@@ -14,6 +14,10 @@
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     nix-flatpak.url = "github:gmodena/nix-flatpak/latest";
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
+    noctalia-community-plugins = {
+      url = "github:noctalia-dev/community-plugins";
+      flake = false;
+    };
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
     luciole.url = "github:noctalia-dev/luciole/cachix";
   };
@@ -34,6 +38,8 @@
         in
         inputs.home-manager.lib.homeManagerConfiguration {
           pkgs = nixpkgs.legacyPackages.x86_64-linux;
+          extraSpecialArgs.umbrielDisplaysSource =
+            if local.umbrielDisplays or false then inputs.noctalia-community-plugins else null;
           modules = [
             inputs.nix-flatpak.homeManagerModules.nix-flatpak
             ./home.nix

@@ -31,7 +31,9 @@ just home
 
 Якщо Home Manager повідомить про конфлікт, перевір `nix profile list` і видали вказані дублікати перед повторною спробою. Логіни на ноутбуках можуть відрізнятися, а список пакетів у [home.nix](home.nix) спільний. Робочий стіл запускає `xdg-user-dirs-update` на початку сеансу.
 
-Група `link` створює посилання на конфіг Umbriel у `~/.config`. Група `copy` копіює початкові налаштування mpv, imv, rbw і WirePlumber. Щоб переглянути зміни, виконай `./dotfiles/dots check`. Вийди із сеансу й увійди знову, щоб підхопити нові налаштування.
+Група `link` створює посилання на конфіг Umbriel у `~/.config`. Група `copy` копіює початкові налаштування дисплеїв Umbriel, mpv, imv, rbw і WirePlumber. Щоб переглянути зміни, виконай `./dotfiles/dots check`. Вийди із сеансу й увійди знову, щоб підхопити нові налаштування.
+
+Налаштування дисплеїв кожного ноутбука зберігаються в `~/.config/umbriel/outputs.toml`. Щоб редагувати їх із Noctalia, додай `umbrielDisplays = true;` до `hosts/<host>/local.nix`, виконай `just home`, а потім додай віджет Umbriel Displays на панель або відкрий налаштування командою `noctalia msg panel-toggle prponkshe/umbriel-displays:panel`.
 
 ### Повсякденні команди
 

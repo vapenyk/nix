@@ -3,7 +3,7 @@
 # Noctalia starts through the NixOS systemd user service.
 
 [include.optional]
-files = ["noctalia.toml"]
+files = ["noctalia.toml", "outputs.toml"]
 
 [general]
 xwayland_native_resolution = true
@@ -25,12 +25,6 @@ tap = true
 theme = "Adwaita"
 size = 32
 
-[output.eDP-1]
-scale = 1.67
-workspace_axis = "horizontal"
-# Keep empty workspaces and stable positions for Mod+1 through Mod+9.
-workspaces = 9
-
 [keybinds]
 
 # Applications and session
@@ -40,6 +34,7 @@ workspaces = 9
 "Mod+Comma" = { action = "spawn noctalia msg settings-toggle", repeat = false }
 "Mod+Period" = { action = "spawn noctalia msg panel-toggle launcher /emo", repeat = false }
 "Mod+Shift+C" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
+"Mod+Shift+M" = { action = "spawn noctalia msg panel-toggle prponkshe/umbriel-displays:panel", repeat = false }
 "Mod+L" = { action = "spawn noctalia msg session lock", repeat = false }
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+Escape" = "session-quit"
