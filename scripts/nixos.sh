@@ -21,9 +21,14 @@ if [[ ! -f $repo/hosts/$host/local.nix || ! -f $repo/hosts/$host/hardware-config
 fi
 
 cd -- "$repo"
+args=(--flake "path:$repo#$host" --accept-flake-config)
+if [[ $host == lavender-mist ]]; then
+  args+=(--max-jobs 1 --cores 4)
+fi
+
 if [[ $action == build ]]; then
   exec env NIX_CONFIG='experimental-features = nix-command flakes' \
-    nixos-rebuild "$action" --flake "path:$repo#$host"
+    nixos-rebuild "${args[@]}" "$action"
 fi
 exec sudo env NIX_CONFIG='experimental-features = nix-command flakes' \
-  nixos-rebuild "$action" --flake "path:$repo#$host"
+  nixos-rebuild "${args[@]}" "$action"

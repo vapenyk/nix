@@ -102,4 +102,4 @@ See [Homebrew on Linux](https://docs.brew.sh/Homebrew-on-Linux) for details. Use
 
 ## Updating
 
-The upstream revisions are pinned in `flake.nix`. Change those pins deliberately, regenerate `flake.lock`, build, and then stage a new boot generation. Keep the lock file when copying the stack between laptops.
+Noctalia, Umbriel, and Luciole track their upstream `cachix` branches. The exact revisions are pinned in `flake.lock`. To update just those three inputs, run `nix flake update noctalia umbriel luciole`, then build before staging a new boot generation. Greeter comes from the pinned Nixpkgs. Keep the lock file when copying the stack between laptops.
