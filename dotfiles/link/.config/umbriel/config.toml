@@ -16,7 +16,7 @@ scale = 1.33
 
 # Applications and session
 "Mod+E" = { action = "spawn luciole", repeat = false }
-"Mod+Return" = { action = "spawn kitty", repeat = false }
+"Mod+Return" = { action = "spawn xdg-terminal-exec", repeat = false }
 "Mod" = "spawn noctalia msg panel-toggle launcher"
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+Escape" = "session-quit"

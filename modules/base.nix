@@ -26,7 +26,18 @@
     enable = true;
     extraPackages = [ pkgs.intel-media-driver ];
   };
-  zramSwap.enable = true;
+  zramSwap = {
+    enable = true;
+    memoryPercent = 100;
+    algorithm = "zstd";
+    priority = 100;
+  };
+  boot.kernelParams = [ "zswap.enabled=0" ];
+  boot.kernel.sysctl = {
+    "vm.swappiness" = 150;
+    "vm.page-cluster" = 0;
+    "vm.vfs_cache_pressure" = 50;
+  };
 
   security.rtkit.enable = true;
   services.pipewire = {
@@ -42,6 +53,8 @@
     binfmt = true;
   };
   virtualisation.podman.enable = true;
+  xdg.terminal-exec.enable = true;
+
   environment.variables = {
     EDITOR = "micro";
     SSH_AUTH_SOCK = "$XDG_RUNTIME_DIR/rbw/ssh-agent-socket";
@@ -54,5 +67,20 @@
   environment.systemPackages = with pkgs; [
     bat btop curl distrobox fastfetch firefox fzf git imv intel-gpu-tools jq just kitty libva-utils
     micro mpv nano pavucontrol pinentry-curses python3 rbw ripgrep thermald wl-clipboard zed-editor
+    (chromium.overrideAttrs (old: {
+      buildCommand = old.buildCommand + ''
+        wrapProgram "$out/bin/chromium" \
+          --run '
+            flags_file="''${XDG_CONFIG_HOME:-$HOME/.config}/chromium-flags.conf"
+            chromium_flags=()
+            if [[ -r "$flags_file" ]]; then
+              while IFS= read -r flag || [[ -n "$flag" ]]; do
+                [[ "$flag" == --* ]] && chromium_flags+=("$flag")
+              done < "$flags_file"
+            fi
+          ' \
+          --add-flags '"''${chromium_flags[@]}"'
+      '';
+    }))
   ];
 }
