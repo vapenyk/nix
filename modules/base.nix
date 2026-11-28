@@ -9,6 +9,8 @@
     "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
   ];
 
+  networking.networkmanager.enable = true;
+
   time.timeZone = lib.mkDefault "Europe/Kyiv";
   i18n.defaultLocale = lib.mkDefault "en_US.UTF-8";
   hardware.enableRedistributableFirmware = true;
