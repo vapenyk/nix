@@ -105,3 +105,13 @@ See [Homebrew on Linux](https://docs.brew.sh/Homebrew-on-Linux) for details. Use
 ## Updating
 
 Noctalia, Umbriel, and Luciole track their upstream `cachix` branches. The exact revisions are pinned in `flake.lock`. To update just those three inputs, run `nix flake update noctalia umbriel luciole`, then build before staging a new boot generation. Greeter comes from the pinned Nixpkgs. Keep the lock file when copying the stack between laptops.
+
+### Changing the Cachix URL or signing key
+
+Routine builds use the cache URL and public key from the installed system. If Noctalia changes its Cachix URL or signing key, update the corresponding values in both [flake.nix](flake.nix) and [modules/base.nix](modules/base.nix). Then run this once on each laptop:
+
+```sh
+NIX_BOOTSTRAP_ACCEPT_FLAKE_CONFIG=1 just switch
+```
+
+This uses the updated cache settings from the flake for that rebuild. After the switch, the Nix daemon uses the updated system settings and you can return to plain `just switch`.
