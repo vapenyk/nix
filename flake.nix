@@ -12,6 +12,7 @@
     nixpkgs.url = "tarball+https://releases.nixos.org/nixos/unstable/nixos-26.11pre1125864.2786a2a72088/nixexprs.tar.zst";
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
+    nix-flatpak.url = "github:gmodena/nix-flatpak/latest";
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
     luciole.url = "github:noctalia-dev/luciole/cachix";
@@ -27,6 +28,7 @@
         in inputs.home-manager.lib.homeManagerConfiguration {
           pkgs = nixpkgs.legacyPackages.x86_64-linux;
           modules = [
+            inputs.nix-flatpak.homeManagerModules.nix-flatpak
             ./home.nix
             {
               home.username = local.username;

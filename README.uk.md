@@ -51,7 +51,6 @@ just home
 systemctl --user status noctalia pipewire wireplumber
 wpctl status
 podman info
-flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
 ```
 
 ## Диск, мережа та відновлення
@@ -73,11 +72,7 @@ flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flath
 
 Firefox, ripgrep (`rg`) та `jq` встановлюються як системні пакети на обох ноутбуках.
 
-Після додавання Flathub встанови Zen:
-
-```sh
-flatpak install --user flathub app.zen_browser.zen
-```
+`just home` додає Flathub для твого користувача та встановлює Zen, Vesktop, Bazaar, Gear Lever, Telegram Desktop і Warehouse.
 
 Для Helium завантаж x86_64 AppImage з [офіційних релізів Helium для Linux](https://github.com/imputnet/helium-linux/releases). Зроби файл виконуваним командою `chmod +x ./helium-*-x86_64.AppImage` і відкрий його в Luciole. Підтримка AppImage ввімкнена в обох профілях. Щоб оновити Helium, заміни файл новою версією.
 

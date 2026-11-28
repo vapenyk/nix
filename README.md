@@ -51,7 +51,6 @@ Check the desktop stack from your terminal:
 systemctl --user status noctalia pipewire wireplumber
 wpctl status
 podman info
-flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
 ```
 
 ## Disk, network, and recovery
@@ -73,11 +72,7 @@ The `lavender` profile selects the `xe` driver for the Intel GPU with PCI ID `7d
 
 Firefox, ripgrep (`rg`), and `jq` are installed system-wide on both laptops.
 
-Install Zen from Flathub after adding the remote above:
-
-```sh
-flatpak install --user flathub app.zen_browser.zen
-```
+`just home` adds Flathub for your user and installs Zen, Vesktop, Bazaar, Gear Lever, Telegram Desktop, and Warehouse.
 
 For Helium, download the x86_64 AppImage from the [official Helium Linux releases](https://github.com/imputnet/helium-linux/releases). Make it executable with `chmod +x ./helium-*-x86_64.AppImage` and open it in Luciole. Both profiles enable AppImage execution. Replacing the downloaded file with a new release updates Helium.
 
