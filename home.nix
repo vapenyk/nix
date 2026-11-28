@@ -9,6 +9,7 @@
     enable = true;
     packages = [
       "app.zen_browser.zen"
+      "com.github.tchx84.Flatseal"
       "dev.vencord.Vesktop"
       "io.github.flattool.Warehouse"
       "io.github.kolunmi.Bazaar"
