@@ -19,14 +19,6 @@
    The script copies this laptop’s hardware configuration, records your installer account in `hosts/<host>/local.nix`, and stages the new system. If it cannot read the installed `system.stateVersion`, it asks for the exact value. If the build fails after cloning, retry with `bash ~/nix/scripts/bootstrap.sh lavender`. Existing local files are kept.
 3. When the script reports success, run `sudo reboot`.
 
-### Rename an existing i5 installation
-
-If the installed system still reports `ice-lake`, the new profile is `lavender-mist`. Keep this laptop’s hardware configuration and local account settings in `hosts/lavender-mist/`. Use [the local template](hosts/local.example.nix) if you have an older module-style `local.nix`. Stage the renamed generation and reboot after success.
-
-```sh
-bash ~/nix/scripts/nixos.sh boot lavender-mist && sudo reboot
-```
-
 ## First login
 
 Select **Umbriel** in Noctalia Greeter and open Kitty with **Super+Enter**. Build and activate the user packages for this laptop:
@@ -40,7 +32,7 @@ If Home Manager reports a conflict, check `nix profile list` and remove the expl
 
 ### Daily commands
 
-Run these from `~/nix`. Commands select the profile by hostname. During migration, pass a name explicitly, for example `just boot lavender-mist`.
+Run these from `~/nix`. Commands select the profile by hostname.
 
 | Command | Action |
 | --- | --- |
