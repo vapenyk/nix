@@ -58,5 +58,5 @@ if [[ ! -f $host_dir/local.nix ]]; then
   )
 fi
 
-bash "$repo/scripts/nixos.sh" boot "$host"
+NIX_BOOTSTRAP_ACCEPT_FLAKE_CONFIG=1 bash "$repo/scripts/nixos.sh" boot "$host"
 printf 'The %s generation is ready. Run sudo reboot to start it.\n' "$host"
