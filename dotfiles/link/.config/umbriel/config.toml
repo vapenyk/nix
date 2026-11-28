@@ -126,14 +126,14 @@ default_floating = false
 
 # Floating viewers and file dialogs.
 [[window_rule]]
-match.app_id = '^(org\.gnome\.NautilusPreviewer|org\.gnome\.Papers|imv|mpv|xdg-desktop-portal-gtk)$'
+match.app_id = '^(org\.gnome\.Papers|imv|mpv|xdg-desktop-portal-gtk|dev\.noctalia\.luciole-chooser)$'
 attach_to_parent = false
 default_floating = true
 default_position = { x = 0, y = 0, anchor = "center" }
 default_floating_size_px = { width = 875, height = 600 }
 
 [[window_rule]]
-match.app_id = '^(sublime_text|DesktopEditors|org\.gnome\.Nautilus)$'
+match.app_id = '^(sublime_text|DesktopEditors)$'
 match.title = '^(Open.*Files?|Open [Ff]older.*|Save.*Files?|Save.*As|Save|All Files|.*wants to (open|save).*|[Cc]hoose.*)'
 attach_to_parent = false
 default_floating = true
