@@ -7,14 +7,13 @@
 | `ice-lake` | Intel Core i5-1035G4 |
 | `lavender` | ASUS Vivobook S 15 S5506MA, Intel Core Ultra 5 125H |
 
-Спільний стек включає Umbriel, Noctalia Shell і Greeter, Luciole, портал Umbriel для демонстрації екрана, PipeWire з WirePlumber, Flatpak і Distrobox з Podman. Для графіки використовуються штатні драйвери Intel і Mesa, для відео є Intel VA-API. Спільний [конфіг Umbriel](config/umbriel.toml) встановлюється в `/etc/xdg/umbriel/config.toml`. У ньому ввімкнено натискання дотиком і додано **Super+E** для Luciole. Luciole відкриває папки й показує діалоги відкриття та збереження у програмах, які використовують портал. Запасний варіант для діалогів — GTK. Клони репозиторіїв переносити не треба.
+## Швидке встановлення на i5
 
-## Спочатку встанови на i5
-
-1. Встанови мінімальну NixOS у режимі **UEFI**, зі **systemd-boot** та EFI-розділом у **`/boot`**. Для цієї схеми вимкни Secure Boot. Створи користувача з паролем та увімкни NetworkManager. Перш ніж змінювати розділи, перевір диск і зроби резервну копію файлів. Після першого завантаження перевір інтернет і точку монтування через `findmnt /boot`.
-2. Скопіюй усю папку на ноутбук у `~/nix` і виконай команди **на встановленій NixOS**. Для другого запуску на Vivobook заміни `host=ice-lake` на `host=lavender`. Кожному ноутбуку потрібен власний файл обладнання.
+1. Завантаж [графічний ISO NixOS для 64-бітних Intel/AMD](https://nixos.org/download/). Завантаж ноутбук із флешки в режимі **UEFI** та вибери **No desktop** у майстрі. Створи користувача з паролем, перезавантажся у встановлену NixOS і увійди в текстовій консолі. Перед встановленням переглянь примітки про диск і мережу нижче.
+2. На цільовому ноутбуці клонуй репозиторій і підготуй його профіль. Для i5 використовуй `ice-lake`, для Vivobook — `lavender`.
 
    ```sh
+   nix-shell -p git --run 'git clone https://github.com/vapenyk/nix.git ~/nix'
    cd ~/nix
    host=ice-lake
    cp /etc/nixos/hardware-configuration.nix "hosts/$host/"
@@ -23,17 +22,17 @@
    nano "hosts/$host/local.nix"
    ```
 
-   У `local.nix` заміни `YOUR_USERNAME` своїм логіном і перенеси точне значення `system.stateVersion` зі встановленої системи. Якщо маєш нестандартне шифрування, UID, точки монтування, розкладку або параметри завантаження, перенеси їх зі старого конфігу. Якщо EFI-розділ змонтовано не у `/boot`, спочатку адаптуй параметри завантаження.
+   У `local.nix` заміни `YOUR_USERNAME` своїм логіном і перенеси точне значення `system.stateVersion` з `/etc/nixos/configuration.nix`. Кожному ноутбуку потрібен власний файл обладнання.
 
-3. Спочатку збери конфіг. Якщо збірка успішна, підготуй нове покоління і перезавантажся.
+3. Збери конфіг. Якщо збірка успішна, підготуй нове покоління та перезавантажся.
 
    ```sh
-   sudo nixos-rebuild build --flake "path:$PWD#$host"
-   sudo nixos-rebuild boot --flake "path:$PWD#$host"
+   sudo env NIX_CONFIG='experimental-features = nix-command flakes' nixos-rebuild build --flake "path:$PWD#$host"
+   sudo env NIX_CONFIG='experimental-features = nix-command flakes' nixos-rebuild boot --flake "path:$PWD#$host"
    sudo reboot
    ```
 
-   Якщо система просить увімкнути flakes, додай `--extra-experimental-features 'nix-command flakes'` одразу після `nixos-rebuild` в обох командах. Якщо сесія не стартує, затисни **Space** під час завантаження і вибери попереднє покоління в systemd-boot. **Ctrl+Alt+F3** відкриває текстову консоль.
+   `nix-shell` тимчасово надає Git для клонування на щойно встановленій системі. Префікс `path:` дає Nix доступ до двох файлів цього ноутбука, які Git ігнорує.
 
 ## Після входу
 
@@ -46,7 +45,19 @@ podman info
 flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
 ```
 
+## Диск, мережа та відновлення
+
+- Зроби резервну копію файлів і перевір цільовий диск перед зміною розділів. Цей конфіг використовує **systemd-boot** з EFI-розділом у `/boot` та вимкненим Secure Boot. Після першого входу перевір точку монтування командою `findmnt /boot`. Якщо EFI-розділ змонтовано деінде, адаптуй параметри завантаження перед збіркою.
+- Перед клонуванням і збіркою перевір, чи є інтернет у встановленій системі. Якщо підключаєшся до Wi-Fi через NetworkManager, запусти `nmtui` у текстовій консолі.
+- За потреби перенеси з конфігу встановленої системи нестандартні налаштування UID, шифрування, точок монтування, розкладки та завантаження.
+- Якщо екран входу або робочий стіл не запускається, затисни **Space** під час завантаження та вибери попереднє покоління в systemd-boot. **Ctrl+Alt+F3** відкриває текстову консоль.
+
+## Що встановлюють обидва профілі
+
+Спільний стек включає Umbriel, Noctalia Shell і Greeter, Luciole, портал Umbriel для демонстрації екрана, PipeWire з WirePlumber, Flatpak і Distrobox з Podman. Для графіки використовуються штатні драйвери Intel і Mesa, для відео є Intel VA-API. Спільний [конфіг Umbriel](config/umbriel.toml) встановлюється в `/etc/xdg/umbriel/config.toml`. У ньому ввімкнено натискання дотиком і додано **Super+E** для Luciole. Luciole відкриває папки й показує діалоги відкриття та збереження у програмах, які використовують портал. Запасний варіант для діалогів — GTK. Клони репозиторіїв переносити не треба.
+
 ## Браузери та консольні утиліти
+
 Firefox, ripgrep (`rg`) та `jq` встановлюються як системні пакети на обох ноутбуках.
 
 Після додавання Flathub встанови Zen:
@@ -76,5 +87,7 @@ exit
 ```
 
 Для запуску з NixOS використовуй `distrobox enter brewbox -- /home/linuxbrew/.linuxbrew/bin/brew list`. Для роботи з установленими командами увійди через `distrobox enter brewbox` і знову виконай `eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"`. [Документація Homebrew для Linux](https://docs.brew.sh/Homebrew-on-Linux).
+
+## Оновлення
 
 Для оновлення зміни потрібні ревізії у `flake.nix`, онови `flake.lock` та перевір збірку перед завантаженням нового покоління. Перенось файл блокування разом із конфігом.

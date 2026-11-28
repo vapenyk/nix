@@ -7,14 +7,13 @@
 | `ice-lake` | Intel Core i5-1035G4 |
 | `lavender` | ASUS Vivobook S 15 S5506MA, Intel Core Ultra 5 125H |
 
-Both profiles use the standard Intel kernel drivers and Mesa, with Intel VA-API and CPU microcode. They share Umbriel, the Noctalia shell and greeter, Luciole, the Umbriel screen-sharing portal with GTK fallback, PipeWire and WirePlumber, Flatpak, and Distrobox on rootless Podman. The shared [Umbriel configuration](config/umbriel.toml) lives at `/etc/xdg/umbriel/config.toml`. It enables touchpad tapping and uses the upstream keybindings with Super+E for Luciole. Luciole is the default folder handler and provides Open and Save dialogs for portal-aware apps, with GTK as fallback. The flake needs internet access to fetch the upstream revisions and can be copied to another laptop without the source clones.
+## Quick start on the i5
 
-## Install on the i5 first
-
-1. Install a minimal NixOS system in **UEFI mode**, with the EFI partition mounted at **`/boot`** and **systemd-boot**. Use a working user account with a password and enable NetworkManager during installation. Install to the intended disk and keep a backup of any existing OS and files. For this unsigned boot setup, disable Secure Boot. After booting into NixOS, confirm internet access and check the EFI mount with `findmnt /boot`.
-2. Copy this whole folder to `~/nix` on the laptop. In the commands below use `host=ice-lake`. For the Vivobook, use `host=lavender`. Run on the **target NixOS laptop** so each profile gets its own hardware file.
+1. Download the [NixOS Graphical ISO for 64-bit Intel/AMD](https://nixos.org/download/). Boot the USB in **UEFI mode** and choose **No desktop** in the installer. Create a user with a password, then reboot into NixOS and sign in at the text console. See the disk and network notes below before installing.
+2. On the target laptop, clone this repository and prepare its profile. Use `ice-lake` for the i5 or `lavender` for the Vivobook.
 
    ```sh
+   nix-shell -p git --run 'git clone https://github.com/vapenyk/nix.git ~/nix'
    cd ~/nix
    host=ice-lake
    cp /etc/nixos/hardware-configuration.nix "hosts/$host/"
@@ -23,17 +22,17 @@ Both profiles use the standard Intel kernel drivers and Mesa, with Intel VA-API 
    nano "hosts/$host/local.nix"
    ```
 
-   Replace `YOUR_USERNAME` and set `system.stateVersion` to the exact value from the installed configuration. Carry over any custom UID, encryption, filesystems, keyboard layout, or boot options from your installer config if applicable. The generated hardware file normally handles mounts. For any setup with the ESP mounted elsewhere, adapt the boot options before proceeding.
+   Replace `YOUR_USERNAME` with your login name and copy the exact `system.stateVersion` value from `/etc/nixos/configuration.nix`. Each laptop needs its own hardware file.
 
-3. Build first. If it succeeds, stage the new generation for the next boot. The explicit `path:` includes the machine files even when the folder is tracked by Git.
+3. Build the configuration. If the build succeeds, stage the new generation and reboot.
 
    ```sh
-   sudo nixos-rebuild build --flake "path:$PWD#$host"
-   sudo nixos-rebuild boot --flake "path:$PWD#$host"
+   sudo env NIX_CONFIG='experimental-features = nix-command flakes' nixos-rebuild build --flake "path:$PWD#$host"
+   sudo env NIX_CONFIG='experimental-features = nix-command flakes' nixos-rebuild boot --flake "path:$PWD#$host"
    sudo reboot
    ```
 
-   If the base installation does not enable flakes, run each rebuild as `sudo nixos-rebuild --extra-experimental-features 'nix-command flakes' …`. If the greeter or desktop fails, select the previous generation in systemd-boot (hold **Space** at boot to show the menu). **Ctrl+Alt+F3** opens a text console for diagnosis.
+   `nix-shell` makes Git available for the clone on a fresh install. The `path:` prefix lets Nix read the two machine-specific files even though Git ignores them.
 
 ## First login
 
@@ -46,7 +45,19 @@ podman info
 flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
 ```
 
+## Disk, network, and recovery
+
+- Back up existing files and confirm the target disk before changing partitions. This configuration uses **systemd-boot** with the EFI partition mounted at `/boot` and Secure Boot disabled. After the first login, check the mount with `findmnt /boot`. If the EFI partition is mounted elsewhere, adapt the boot settings before rebuilding.
+- Make sure the installed system has internet access before cloning and building. If you use Wi-Fi with NetworkManager, run `nmtui` from the text console.
+- Carry over any custom UID, encryption, mounts, keyboard layout, or boot settings from the installer configuration as needed.
+- If the greeter or desktop fails, hold **Space** during boot and select the previous generation in systemd-boot. **Ctrl+Alt+F3** opens a text console.
+
+## What both profiles install
+
+Both profiles use the standard Intel kernel drivers and Mesa, with Intel VA-API and CPU microcode. They share Umbriel, the Noctalia shell and greeter, Luciole, the Umbriel screen-sharing portal with GTK fallback, PipeWire and WirePlumber, Flatpak, and Distrobox on rootless Podman. The shared [Umbriel configuration](config/umbriel.toml) lives at `/etc/xdg/umbriel/config.toml`. It enables touchpad tapping and uses the upstream keybindings with Super+E for Luciole. Luciole is the default folder handler and provides Open and Save dialogs for portal-aware apps, with GTK as fallback. The flake needs internet access to fetch the upstream revisions and can be copied to another laptop without the source clones.
+
 ## Browsers and command-line tools
+
 Firefox, ripgrep (`rg`), and `jq` are installed system-wide on both laptops.
 
 Install Zen from Flathub after adding the remote above:
