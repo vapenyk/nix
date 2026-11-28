@@ -21,14 +21,17 @@
 
 ## First login
 
-Select **Umbriel** in Noctalia Greeter and open Kitty with **Super+Enter**. Build and activate the user packages for this laptop:
+Open Kitty from the application launcher after signing into **Umbriel**, or use a text console. Run these commands as your regular user:
 
 ```sh
 cd ~/nix
+./dotfiles/dots apply
 just home
 ```
 
-If Home Manager reports a conflict, check `nix profile list` and remove the explicitly listed duplicate packages before retrying. The two laptops can use different logins and share the list in [home.nix](home.nix). Keep personal dotfiles in your usual setup. The desktop runs `xdg-user-dirs-update` at session startup.
+If Home Manager reports a conflict, check `nix profile list` and remove the explicitly listed duplicate packages before retrying. The two laptops can use different logins and share the list in [home.nix](home.nix). The desktop runs `xdg-user-dirs-update` at session startup.
+
+The `link` group symlinks Umbriel’s config into `~/.config`. The `copy` group seeds settings for mpv, imv, rbw, and WirePlumber. To preview changes, run `./dotfiles/dots check`. Log out and back in to pick up the new session settings.
 
 ### Daily commands
 
@@ -60,7 +63,11 @@ flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flath
 
 ## What both profiles install
 
-Both profiles use the standard Intel kernel drivers and Mesa, with Intel VA-API and CPU microcode. They share Umbriel, the Noctalia shell and greeter, Luciole, the Umbriel screen-sharing portal with GTK fallback, PipeWire and WirePlumber, Flatpak, and Distrobox on rootless Podman. The shared [Umbriel configuration](config/umbriel.toml) lives at `/etc/xdg/umbriel/config.toml`. It enables touchpad tapping and uses the upstream keybindings with Super+E for Luciole. Luciole is the default folder handler and provides Open and Save dialogs for portal-aware apps, with GTK as fallback. The flake needs internet access to fetch the upstream revisions and can be copied to another laptop without the source clones.
+Both profiles use the standard Intel kernel drivers and Mesa, with Intel VA-API and CPU microcode. They share Umbriel, the Noctalia shell and greeter, Luciole, the Umbriel screen-sharing portal with GTK fallback, PipeWire and WirePlumber, Flatpak, and Distrobox on rootless Podman. The [Umbriel configuration](dotfiles/link/.config/umbriel/config.toml) is linked into `~/.config/umbriel/config.toml` by `dots`. It enables touchpad tapping and uses the upstream keybindings with Super+E for Luciole. Luciole is the default folder handler and provides Open and Save dialogs for portal-aware apps, with GTK as fallback. The flake needs internet access to fetch the upstream revisions and can be copied to another laptop without the source clones.
+
+## Vivobook graphics and Ollama
+
+The `lavender` profile selects the `xe` driver for the Intel GPU with PCI ID `7d55`. It also runs `ollama-vulkan` at startup on `127.0.0.1:11434`, with integrated GPU support enabled and a default context length of 32560 tokens. Download models separately with `ollama pull <model>`. These settings live in the [Vivobook profile](hosts/lavender/default.nix).
 
 ## Browsers and command-line tools
 

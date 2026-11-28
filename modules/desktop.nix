@@ -14,8 +14,6 @@
   programs.luciole.enable = true;
   services.oo7.enable = true;
 
-  environment.etc."xdg/umbriel/config.toml".source = ../config/umbriel.toml;
-
   systemd.user.services.xdg-user-dirs = {
     description = "Update XDG user directories";
     wantedBy = [ "graphical-session-pre.target" ];

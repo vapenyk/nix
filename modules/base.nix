@@ -53,6 +53,6 @@
 
   environment.systemPackages = with pkgs; [
     bat btop curl distrobox fastfetch firefox fzf git imv intel-gpu-tools jq just kitty libva-utils
-    micro mpv nano pavucontrol pinentry-curses rbw ripgrep thermald wl-clipboard zed-editor
+    micro mpv nano pavucontrol pinentry-curses python3 rbw ripgrep thermald wl-clipboard zed-editor
   ];
 }
