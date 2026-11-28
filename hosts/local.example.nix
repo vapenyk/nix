@@ -5,5 +5,5 @@
   stateVersion = "26.05"; # Use the installed system's value.
 
   # Add machine-local NixOS options inside this module if needed.
-  nixos = {};
+  nixos = { };
 }

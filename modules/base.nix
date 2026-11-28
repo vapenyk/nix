@@ -1,10 +1,18 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
   nix.settings.extra-substituters = [ "https://noctalia.cachix.org" ];
   nix.settings.extra-trusted-public-keys = [
     "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
@@ -65,8 +73,31 @@
   '';
 
   environment.systemPackages = with pkgs; [
-    bat btop curl distrobox fastfetch firefox fzf git imv intel-gpu-tools jq just kitty libva-utils
-    micro mpv nano pavucontrol pinentry-curses python3 rbw ripgrep thermald wl-clipboard zed-editor
+    bat
+    btop
+    curl
+    distrobox
+    fastfetch
+    firefox
+    fzf
+    git
+    imv
+    intel-gpu-tools
+    jq
+    just
+    kitty
+    libva-utils
+    micro
+    mpv
+    nano
+    pavucontrol
+    pinentry-curses
+    python3
+    rbw
+    ripgrep
+    thermald
+    wl-clipboard
+    zed-editor
     (chromium.overrideAttrs (old: {
       buildCommand = old.buildCommand + ''
         wrapProgram "$out/bin/chromium" \

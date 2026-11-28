@@ -18,14 +18,21 @@
     luciole.url = "github:noctalia-dev/luciole/cachix";
   };
 
-  outputs = inputs@{ nixpkgs, ... }:
+  outputs =
+    inputs@{ nixpkgs, ... }:
     let
-      hosts = [ "lavender-mist" "lavender" ];
+      hosts = [
+        "lavender-mist"
+        "lavender"
+      ];
       hostDirectory = host: ./hosts + "/${host}";
       localFile = host: hostDirectory host + "/local.nix";
-      mkHome = host:
-        let local = import (localFile host);
-        in inputs.home-manager.lib.homeManagerConfiguration {
+      mkHome =
+        host:
+        let
+          local = import (localFile host);
+        in
+        inputs.home-manager.lib.homeManagerConfiguration {
           pkgs = nixpkgs.legacyPackages.x86_64-linux;
           modules = [
             inputs.nix-flatpak.homeManagerModules.nix-flatpak
@@ -36,31 +43,42 @@
             }
           ];
         };
-      mkLaptop = host: nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        specialArgs = { inherit inputs; };
-        modules = [
-          ./modules/base.nix
-          ./modules/desktop.nix
-          (hostDirectory host + "/default.nix")
-          ({ ... }:
-            let local = import (localFile host);
-            in {
-              imports = [ (local.nixos or {}) ];
-              networking.hostName = host;
-              system.stateVersion = local.stateVersion;
-              users.users.${local.username} = {
-                isNormalUser = true;
-                home = local.homeDirectory;
-                extraGroups = [ "wheel" "networkmanager" ];
-              } // nixpkgs.lib.optionalAttrs (local ? uid) { inherit (local) uid; };
-            })
-        ];
-      };
-    in {
+      mkLaptop =
+        host:
+        nixpkgs.lib.nixosSystem {
+          system = "x86_64-linux";
+          specialArgs = { inherit inputs; };
+          modules = [
+            ./modules/base.nix
+            ./modules/desktop.nix
+            (hostDirectory host + "/default.nix")
+            (
+              { ... }:
+              let
+                local = import (localFile host);
+              in
+              {
+                imports = [ (local.nixos or { }) ];
+                networking.hostName = host;
+                system.stateVersion = local.stateVersion;
+                users.users.${local.username} = {
+                  isNormalUser = true;
+                  home = local.homeDirectory;
+                  extraGroups = [
+                    "wheel"
+                    "networkmanager"
+                  ];
+                }
+                // nixpkgs.lib.optionalAttrs (local ? uid) { inherit (local) uid; };
+              }
+            )
+          ];
+        };
+    in
+    {
       nixosConfigurations = nixpkgs.lib.genAttrs hosts mkLaptop;
-      homeConfigurations = nixpkgs.lib.genAttrs
-        (builtins.filter (host: builtins.pathExists (localFile host)) hosts)
-        mkHome;
+      homeConfigurations = nixpkgs.lib.genAttrs (builtins.filter (
+        host: builtins.pathExists (localFile host)
+      ) hosts) mkHome;
     };
 }

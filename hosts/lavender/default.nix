@@ -10,10 +10,12 @@
   hardware.cpu.intel.npu.enable = true;
   services.intel-lpmd.enable = true;
 
-  nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
-    "steam"
-    "steam-unwrapped"
-  ];
+  nixpkgs.config.allowUnfreePredicate =
+    pkg:
+    builtins.elem (lib.getName pkg) [
+      "steam"
+      "steam-unwrapped"
+    ];
   programs.steam = {
     enable = true;
     extraPackages = with pkgs; [

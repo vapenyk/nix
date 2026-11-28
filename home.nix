@@ -24,5 +24,7 @@
     opencode
     codex
     gh
+    nil
+    nixd
   ];
 }

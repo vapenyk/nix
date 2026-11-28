@@ -12,7 +12,7 @@ mode = "dwindle"
 preserve_split = true
 
 [input.keyboard]
-layout = "us,ru"
+layout = "us,ru,ua"
 options = "grp:caps_toggle"
 
 [input.touchpad]
@@ -262,7 +262,10 @@ default_floating_size_px = { width = 1100, height = 700 }
 
 # Game streaming and emulation.
 [[window_rule]]
-match.app_id = ['^com\.moonlight_stream\.Moonlight$', '^com\.libretro\.RetroArch$']
+match.app_id = [
+    '^com\.moonlight_stream\.Moonlight$',
+    '^com\.libretro\.RetroArch$',
+]
 default_fullscreen = true
 
 [[layer_rule]]
