@@ -124,6 +124,13 @@ default_floating_size_px = { width = 1100, height = 650 }
 match.app_id = '^((google-)?[cC]hrom(e|ium)|[bB]rave-browser|[mM]icrosoft-edge|Vivaldi-stable|helium)$'
 default_floating = false
 
+# Luciole's main window and portal file chooser have separate app IDs.
+[[window_rule]]
+match.app_id = '^dev\.noctalia\.luciole$'
+default_floating = true
+default_position = { x = 0, y = 0, anchor = "center" }
+default_floating_size_px = { width = 875, height = 600 }
+
 # Floating viewers and file dialogs.
 [[window_rule]]
 match.app_id = '^(org\.gnome\.Papers|imv|mpv|xdg-desktop-portal-gtk|dev\.noctalia\.luciole-chooser)$'
