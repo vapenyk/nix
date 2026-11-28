@@ -33,7 +33,18 @@
     binfmt = true;
   };
   virtualisation.podman.enable = true;
+  environment.variables = {
+    EDITOR = "micro";
+    VISUAL = "zeditor --wait";
+    SSH_AUTH_SOCK = "$XDG_RUNTIME_DIR/rbw/ssh-agent-socket";
+  };
+
+  environment.etc."environment.d/60-rbw.conf".text = ''
+    SSH_AUTH_SOCK=$XDG_RUNTIME_DIR/rbw/ssh-agent-socket
+  '';
+
   environment.systemPackages = with pkgs; [
-    btop curl distrobox fastfetch firefox git jq kitty mise nano pavucontrol ripgrep wl-clipboard
+    btop curl distrobox fastfetch firefox git jq kitty micro mise nano
+    pavucontrol pinentry-curses rbw ripgrep wl-clipboard zed-editor
   ];
 }
