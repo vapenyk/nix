@@ -1,4 +1,4 @@
-{ lib, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 {
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
@@ -10,6 +10,9 @@
   ];
 
   networking.networkmanager.enable = true;
+  hardware.bluetooth.enable = true;
+  services.upower.enable = true;
+  services.power-profiles-daemon.enable = lib.mkDefault (!config.services.tuned.enable);
 
   time.timeZone = lib.mkDefault "Europe/Kyiv";
   i18n.defaultLocale = lib.mkDefault "en_US.UTF-8";
@@ -37,7 +40,6 @@
   virtualisation.podman.enable = true;
   environment.variables = {
     EDITOR = "micro";
-    VISUAL = "zeditor --wait";
     SSH_AUTH_SOCK = "$XDG_RUNTIME_DIR/rbw/ssh-agent-socket";
   };
 
@@ -46,7 +48,7 @@
   '';
 
   environment.systemPackages = with pkgs; [
-    btop curl distrobox fastfetch firefox git jq kitty micro mise nano
-    pavucontrol pinentry-curses rbw ripgrep wl-clipboard zed-editor
+    btop curl distrobox fastfetch firefox git intel-gpu-tools jq kitty libva-utils
+    micro mise nano pavucontrol pinentry-curses rbw ripgrep thermald wl-clipboard zed-editor
   ];
 }
