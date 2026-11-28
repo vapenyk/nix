@@ -2,6 +2,9 @@
 # Keybindings adapted from the pinned Umbriel example.
 # Noctalia starts through the NixOS systemd user service.
 
+[include.optional]
+files = ["noctalia.toml"]
+
 [general]
 xwayland_native_resolution = true
 
@@ -18,6 +21,10 @@ options = "grp:caps_toggle"
 [input.touchpad]
 tap = true
 
+[input.cursor]
+theme = "Adwaita"
+size = 32
+
 [output.eDP-1]
 scale = 1.33
 workspace_axis = "horizontal"
@@ -30,6 +37,8 @@ workspaces = 9
 "Mod+E" = { action = "spawn luciole", repeat = false }
 "Mod+Return" = { action = "spawn xdg-terminal-exec", repeat = false }
 "Mod+Space" = "spawn noctalia msg panel-toggle launcher"
+"Mod+Comma" = { action = "spawn noctalia msg settings-toggle", repeat = false }
+"Mod+Period" = { action = "spawn noctalia msg panel-toggle launcher /emo", repeat = false }
 "Mod+Shift+C" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
 "Mod+L" = { action = "spawn noctalia msg session lock", repeat = false }
 "Mod+Q" = { action = "window-close", repeat = false }
@@ -38,6 +47,7 @@ workspaces = 9
 
 # Screenshots
 "Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Mod+Shift+S" = { action = "spawn noctalia msg screenshot-region", repeat = false }
 "Shift+Print" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
 
 # Media, volume and brightness keys from any input device, routed through the
@@ -76,8 +86,8 @@ workspaces = 9
 "Mod+Equal" = "window-modify-primary-extent +0.02"
 "Mod+Shift+Minus" = "window-modify-secondary-extent -0.02"
 "Mod+Shift+Equal" = "window-modify-secondary-extent +0.02"
-"Mod+Comma" = "window-consume-left"
-"Mod+Period" = "window-consume-right"
+"Mod+Alt+Comma" = "window-consume-left"
+"Mod+Alt+Period" = "window-consume-right"
 "Mod+Ctrl+Comma" = "window-consume-from-left"
 "Mod+Ctrl+Period" = "window-consume-from-right"
 "Mod+Alt+T" = { action = "layout-toggle-split", repeat = false }
