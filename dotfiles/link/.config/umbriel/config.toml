@@ -21,6 +21,8 @@ tap = true
 [output.eDP-1]
 scale = 1.33
 workspace_axis = "horizontal"
+# Keep empty workspaces and stable positions for Mod+1 through Mod+9.
+workspaces = 9
 
 [keybinds]
 

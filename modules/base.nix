@@ -72,6 +72,11 @@
     SSH_AUTH_SOCK=$XDG_RUNTIME_DIR/rbw/ssh-agent-socket
   '';
 
+  fonts.packages = with pkgs; [
+    nerd-fonts.jetbrains-mono
+    nerd-fonts.fira-code
+  ];
+
   environment.systemPackages = with pkgs; [
     bat
     btop
