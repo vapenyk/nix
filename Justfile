@@ -11,10 +11,9 @@ build host="":
 switch host="":
     @bash scripts/nixos.sh switch "$1"
 
-# Update Nixpkgs and apply the current laptop's configuration.
-update host="":
+# Update the locked Nixpkgs revision.
+update:
     nix flake update nixpkgs --flake path:.
-    @just switch "$1"
 
 # Stage the current laptop's configuration for the next boot.
 boot host="":

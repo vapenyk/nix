@@ -44,7 +44,7 @@ Run these from `~/nix`. Commands select the profile by hostname.
 | `just` | List available commands. |
 | `just build` | Build the system configuration for a check. |
 | `just switch` | Apply the system configuration. |
-| `just update` | Update Nixpkgs in `flake.lock` and apply the system configuration. |
+| `just update` | Update the Nixpkgs revision in `flake.lock`. |
 | `just boot` | Stage the system for the next boot. |
 | `just home` | Apply user packages without `sudo`. |
 
@@ -109,7 +109,7 @@ See [Homebrew on Linux](https://docs.brew.sh/Homebrew-on-Linux) for details. Use
 
 Noctalia, Umbriel, and Luciole track their upstream `cachix` branches. The exact revisions are pinned in `flake.lock`. To update just those three inputs, run `nix flake update noctalia umbriel luciole`, then build before staging a new boot generation. Greeter comes from the pinned Nixpkgs. Keep the lock file when copying the stack between laptops.
 
-Run `just update` to update Nixpkgs from `nixos-unstable` and apply the new system generation. Run `just home` to update Home Manager packages from the same revision. To use that revision on the other laptop, commit and push `flake.lock`, then pull it there and run `just switch`.
+Run `just update && just switch` to update Nixpkgs from `nixos-unstable` and apply the new system generation immediately. Use `just update && just boot` to stage it for the next reboot. Run `just home` to update Home Manager packages from the same revision. To use that revision on the other laptop, commit and push `flake.lock`, then pull it there and run `just switch`.
 
 ### Changing the Cachix URL or signing key
 
