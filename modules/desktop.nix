@@ -17,6 +17,7 @@
   };
   programs.umbriel.enable = true;
   programs.luciole.enable = true;
+  services.gvfs.enable = true;
   services.oo7.enable = true;
 
   systemd.user.services.xdg-user-dirs = {

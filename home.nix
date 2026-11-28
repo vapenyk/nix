@@ -5,6 +5,11 @@
 
   programs.home-manager.enable = true;
 
+  services.udiskie = {
+    enable = true;
+    tray = "never";
+  };
+
   services.flatpak = {
     enable = true;
     packages = [
