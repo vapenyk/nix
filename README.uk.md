@@ -16,19 +16,24 @@
    nix-shell -p git --run 'git clone https://github.com/vapenyk/nix.git ~/nix'
    cd ~/nix
    host=ice-lake
-   cp /etc/nixos/hardware-configuration.nix "hosts/$host/"
-   cp hosts/local.example.nix "hosts/$host/local.nix"
+   cp --update=none /etc/nixos/hardware-configuration.nix "hosts/$host/"
+   cp --update=none hosts/local.example.nix "hosts/$host/local.nix"
    grep -n 'stateVersion\|users.users' /etc/nixos/configuration.nix
    nano "hosts/$host/local.nix"
    ```
 
    У `local.nix` заміни `YOUR_USERNAME` своїм логіном і перенеси точне значення `system.stateVersion` з `/etc/nixos/configuration.nix`. Кожному ноутбуку потрібен власний файл обладнання.
 
-3. Збери конфіг. Якщо збірка успішна, підготуй нове покоління та перезавантажся.
+3. Збери конфіг і підготуй нове покоління для наступного завантаження. Друга команда виконається лише після успішної збірки.
 
    ```sh
-   sudo env NIX_CONFIG='experimental-features = nix-command flakes' nixos-rebuild build --flake "path:$PWD#$host"
+   sudo env NIX_CONFIG='experimental-features = nix-command flakes' nixos-rebuild build --flake "path:$PWD#$host" &&
    sudo env NIX_CONFIG='experimental-features = nix-command flakes' nixos-rebuild boot --flake "path:$PWD#$host"
+   ```
+
+4. Перезавантажся лише після успішного завершення попереднього кроку.
+
+   ```sh
    sudo reboot
    ```
 

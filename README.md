@@ -16,19 +16,24 @@
    nix-shell -p git --run 'git clone https://github.com/vapenyk/nix.git ~/nix'
    cd ~/nix
    host=ice-lake
-   cp /etc/nixos/hardware-configuration.nix "hosts/$host/"
-   cp hosts/local.example.nix "hosts/$host/local.nix"
+   cp --update=none /etc/nixos/hardware-configuration.nix "hosts/$host/"
+   cp --update=none hosts/local.example.nix "hosts/$host/local.nix"
    grep -n 'stateVersion\|users.users' /etc/nixos/configuration.nix
    nano "hosts/$host/local.nix"
    ```
 
    Replace `YOUR_USERNAME` with your login name and copy the exact `system.stateVersion` value from `/etc/nixos/configuration.nix`. Each laptop needs its own hardware file.
 
-3. Build the configuration. If the build succeeds, stage the new generation and reboot.
+3. Build the configuration and stage it for the next boot. The second command runs only if the build succeeds.
 
    ```sh
-   sudo env NIX_CONFIG='experimental-features = nix-command flakes' nixos-rebuild build --flake "path:$PWD#$host"
+   sudo env NIX_CONFIG='experimental-features = nix-command flakes' nixos-rebuild build --flake "path:$PWD#$host" &&
    sudo env NIX_CONFIG='experimental-features = nix-command flakes' nixos-rebuild boot --flake "path:$PWD#$host"
+   ```
+
+4. Reboot only after the previous step finishes successfully.
+
+   ```sh
    sudo reboot
    ```
 
