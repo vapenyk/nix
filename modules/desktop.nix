@@ -20,6 +20,14 @@
   services.gvfs.enable = true;
   services.oo7.enable = true;
 
+  systemd.user.services.udiskie = {
+    description = "Automatically mount removable drives";
+    wantedBy = [ "graphical-session.target" ];
+    partOf = [ "graphical-session.target" ];
+    after = [ "graphical-session.target" ];
+    serviceConfig.ExecStart = "${pkgs.udiskie}/bin/udiskie --automount --notify --no-tray";
+  };
+
   systemd.user.services.xdg-user-dirs = {
     description = "Update XDG user directories";
     wantedBy = [ "graphical-session-pre.target" ];
