@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 {
   imports = [ ./hardware-configuration.nix ];
 
@@ -9,6 +9,20 @@
 
   hardware.cpu.intel.npu.enable = true;
   services.intel-lpmd.enable = true;
+
+  nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
+    "steam"
+    "steam-unwrapped"
+  ];
+  programs.steam = {
+    enable = true;
+    extraPackages = with pkgs; [
+      gamescope
+      mangohud
+    ];
+  };
+  programs.gamescope.enable = true;
+
   services.ollama = {
     enable = true;
     package = pkgs.ollama-vulkan;
@@ -25,5 +39,6 @@
   ];
   environment.systemPackages = with pkgs; [
     libvpl
+    mangohud
   ];
 }
