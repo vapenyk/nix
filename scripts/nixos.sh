@@ -22,6 +22,10 @@ fi
 
 cd -- "$repo"
 args=(--flake "path:$repo#$host")
+if [[ $host == lavender-mist ]]; then
+  # The installed Nix daemon handles builds before the new profile takes effect.
+  args+=(--max-jobs 1 --cores 4)
+fi
 
 if [[ $action == build ]]; then
   exec env NIX_CONFIG='experimental-features = nix-command flakes' \
