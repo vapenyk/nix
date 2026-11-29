@@ -11,9 +11,9 @@ build host="":
 switch host="":
     @bash scripts/nixos.sh switch "$1"
 
-# Update the locked Nixpkgs revision.
+# Update the locked Nixpkgs, Home Manager, and nix-flatpak revisions.
 update:
-    nix flake update nixpkgs --flake path:.
+    nix flake update nixpkgs home-manager nix-flatpak --flake path:.
 
 # Stage the current laptop's configuration for the next boot.
 boot host="":

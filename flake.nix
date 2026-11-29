@@ -76,6 +76,7 @@
         };
     in
     {
+      formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree;
       nixosConfigurations = nixpkgs.lib.genAttrs hosts mkLaptop;
       homeConfigurations = nixpkgs.lib.genAttrs (builtins.filter (
         host: builtins.pathExists (localFile host)

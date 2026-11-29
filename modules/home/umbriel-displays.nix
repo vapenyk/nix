@@ -1,4 +1,9 @@
-{ config, inputs, lib, ... }:
+{
+  config,
+  inputs,
+  lib,
+  ...
+}:
 
 {
   options.umbrielDisplays = lib.mkEnableOption "the Umbriel Displays panel in Noctalia";

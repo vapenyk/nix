@@ -106,23 +106,16 @@
     python3
     rbw
     ripgrep
-    thermald
     wl-clipboard
     zed-editor
-    (chromium.overrideAttrs (old: {
-      buildCommand = old.buildCommand + ''
-        wrapProgram "$out/bin/chromium" \
-          --run '
-            flags_file="''${XDG_CONFIG_HOME:-$HOME/.config}/chromium-flags.conf"
-            chromium_flags=()
-            if [[ -r "$flags_file" ]]; then
-              while IFS= read -r flag || [[ -n "$flag" ]]; do
-                [[ "$flag" == --* ]] && chromium_flags+=("$flag")
-              done < "$flags_file"
-            fi
-          ' \
-          --add-flags '"''${chromium_flags[@]}"'
-      '';
-    }))
+    (chromium.override {
+      commandLineArgs = lib.concatStringsSep " " [
+        "--ozone-platform=wayland"
+        "--enable-gpu-rasterization"
+        "--enable-zero-copy"
+        "--ignore-gpu-blocklist"
+        "--enable-features=AcceleratedVideoDecodeLinuxGL,AcceleratedVideoDecodeLinuxZeroCopyGL,AcceleratedVideoEncoder,WaylandWindowDecorations"
+      ];
+    })
   ];
 }
