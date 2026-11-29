@@ -729,15 +729,12 @@ def cmd_run(selected, everything, apply):
             continue
         for src, dst in lst:
             handlers[g.kind](g, src, dst, apply)
-    if any(under_home(g.root) for g in selected):
+    if not apply and any(under_home(g.root) for g in selected):
         orphans = find_orphans(everything)
         if orphans:
-            title("orphaned symlinks")
+            title("unmanaged symlinks into the repo")
         for p in orphans:
-            say("stale", p, "no such file in the repo anymore -> removing the link" if apply
-                else "no such file in the repo anymore")
-            if apply:
-                p.unlink()
+            print(f"  {label(p)}")
 
 
 def cmd_delete(selected, everything):
@@ -753,9 +750,6 @@ def cmd_delete(selected, everything):
                     and dst.read_bytes() == src.read_bytes():
                 dst.unlink()
                 print(f"  {c(31, 'rm')} {label(dst)}  (copy, identical to the repo)")
-    for p in find_orphans(everything):
-        p.unlink()
-        print(f"  {c(31, 'rm')} {label(p)}  (orphaned)")
 
 
 def cmd_list(everything):
@@ -871,7 +865,7 @@ def main():
     if cmd == "apply":
         run_hooks()
     summary(cmd == "apply")
-    if cmd == "check" and sum(STATS[k] for k in PENDING):
+    if STATS["error"] or (cmd == "check" and sum(STATS[k] for k in PENDING)):
         sys.exit(1)
 
 

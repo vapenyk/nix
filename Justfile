@@ -22,3 +22,7 @@ boot host="":
 # Apply the current laptop's user packages.
 home host="":
     @bash scripts/home.sh "$1"
+
+# Check dotfile handling in a temporary home directory.
+check-dots:
+    python3 -B -m unittest discover -s tests
