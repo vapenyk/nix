@@ -1,4 +1,5 @@
 {
+  # The ignored local.nix is copied to the world-readable /nix/store. Keep secrets outside this repository.
   username = "YOUR_USERNAME";
   homeDirectory = "/home/YOUR_USERNAME";
   uid = 1000;
