@@ -29,6 +29,9 @@ size = 32
 [keybinds]
 
 # Applications and session
+"Alt_R" = { release = "spawn handy --toggle-transcription" }
+# The Ukrainian layout exposes the same physical key as AltGr.
+"ISO_Level3_Shift" = { release = "spawn handy --toggle-transcription" }
 "Mod+E" = { action = "spawn luciole", repeat = false }
 "Mod+Return" = { action = "spawn xdg-terminal-exec", repeat = false }
 "Mod+Space" = "spawn noctalia msg panel-toggle launcher"

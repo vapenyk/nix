@@ -5,6 +5,16 @@ let
   renderDevice = "${utils.escapeSystemdPath renderAlias}.device";
 in
 {
+  environment.systemPackages = [ pkgs.handy ];
+
+  systemd.user.services.handy = {
+    description = "Handy speech-to-text";
+    wantedBy = [ "graphical-session.target" ];
+    partOf = [ "graphical-session.target" ];
+    after = [ "graphical-session.target" ];
+    serviceConfig.ExecStart = "${pkgs.handy}/bin/handy --start-hidden";
+  };
+
   services.udev.extraRules = ''
     SUBSYSTEM=="drm", KERNEL=="renderD*", ATTRS{vendor}=="0x8086", ATTRS{boot_vga}=="1", TAG+="systemd", ENV{SYSTEMD_ALIAS}+="${renderAlias}"
   '';

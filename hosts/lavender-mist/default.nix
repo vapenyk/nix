@@ -4,6 +4,7 @@
   nixos = {
     imports = [
       ./hardware-configuration.nix
+      ../../modules/ai.nix
       ../../modules/desktop.nix
     ];
 
