@@ -20,6 +20,20 @@
   services.gvfs.enable = true;
   services.oo7.enable = true;
 
+  environment.sessionVariables = {
+    QT_QPA_PLATFORM = "wayland;xcb";
+    QT_QPA_PLATFORMTHEME = "xdgdesktopportal";
+  };
+
+  programs.dconf = {
+    enable = true;
+    profiles.user.databases = [
+      {
+        settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
+      }
+    ];
+  };
+
   systemd.user.services.udiskie = {
     description = "Automatically mount removable drives";
     wantedBy = [ "graphical-session.target" ];

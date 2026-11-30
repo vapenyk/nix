@@ -8,13 +8,10 @@
   services.flatpak = {
     enable = true;
     packages = [
-      "app.zen_browser.zen"
       "com.github.tchx84.Flatseal"
-      "dev.vencord.Vesktop"
       "io.github.flattool.Warehouse"
       "io.github.kolunmi.Bazaar"
       "it.mijorus.gearlever"
-      "org.telegram.desktop"
     ];
   };
 
@@ -26,5 +23,8 @@
     gh
     nil
     nixd
+    pinentry-qt
+    telegram-desktop
+    vesktop
   ];
 }
