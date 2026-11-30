@@ -26,5 +26,6 @@
     pinentry-qt
     telegram-desktop
     vesktop
+    caligula
   ];
 }
