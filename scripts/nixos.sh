@@ -21,7 +21,7 @@ if [[ ! -f $repo/hosts/$host/local.nix || ! -f $repo/hosts/$host/hardware-config
 fi
 
 cd -- "$repo"
-args=(--flake "path:$repo#$host")
+args=(--no-update-lock-file --flake "path:$repo#$host")
 if [[ $host == lavender-mist ]]; then
   # The installed Nix daemon handles builds before the new profile takes effect.
   args+=(--max-jobs 1 --cores 4)
