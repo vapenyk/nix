@@ -102,7 +102,7 @@
     mpv
     nano
     pavucontrol
-    pinentry-curses
+    pinentry-qt
     python3
     rbw
     ripgrep

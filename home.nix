@@ -26,7 +26,6 @@
     handy
     nil
     nixd
-    pinentry-qt
     telegram-desktop
     vesktop
     caligula
