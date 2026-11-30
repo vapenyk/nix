@@ -24,8 +24,8 @@ options = "grp:caps_toggle"
 tap = true
 
 [input.cursor]
-theme = "Adwaita"
-size = 32
+theme = "Bibata-Modern-Classic"
+size = 24
 
 [keybinds]
 

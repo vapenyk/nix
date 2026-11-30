@@ -92,11 +92,6 @@
     jq
     just
     kitty
-    (runCommand "adwaita-cursors" { } ''
-      theme="$out/share/icons/Adwaita"
-      mkdir -p "$theme"
-      cp -r ${adwaita-icon-theme}/share/icons/Adwaita/cursors "$theme/"
-    '')
     libva-utils
     micro
     mpv

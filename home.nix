@@ -8,6 +8,7 @@
   services.flatpak = {
     enable = true;
     update.auto.enable = true;
+    overrides.settings.global.Environment.XCURSOR_PATH = "/run/host/user-share/icons:/run/host/share/icons";
     packages = [
       "com.github.tchx84.Flatseal"
       "io.github.flattool.Warehouse"

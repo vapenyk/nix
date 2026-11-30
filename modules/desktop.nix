@@ -1,9 +1,14 @@
 {
   config,
   inputs,
+  lib,
   pkgs,
   ...
 }:
+let
+  cursorTheme = "Bibata-Modern-Classic";
+  cursorSize = 24;
+in
 {
   imports = [
     inputs.noctalia.nixosModules.default
@@ -20,16 +25,25 @@
   services.gvfs.enable = true;
   services.oo7.enable = true;
 
+  environment.systemPackages = [ pkgs.bibata-cursors ];
+  xdg.icons.fallbackCursorThemes = [ cursorTheme ];
+
   environment.sessionVariables = {
     QT_QPA_PLATFORM = "wayland;xcb";
     QT_QPA_PLATFORMTHEME = "xdgdesktopportal";
+    XCURSOR_THEME = cursorTheme;
+    XCURSOR_SIZE = toString cursorSize;
   };
 
   programs.dconf = {
     enable = true;
     profiles.user.databases = [
       {
-        settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
+        settings."org/gnome/desktop/interface" = {
+          color-scheme = "prefer-dark";
+          cursor-theme = cursorTheme;
+          cursor-size = lib.gvariant.mkInt32 cursorSize;
+        };
       }
     ];
   };
@@ -69,6 +83,11 @@
 
   services.displayManager.noctalia-greeter = {
     enable = true;
+    cursorTheme = {
+      package = pkgs.bibata-cursors;
+      name = cursorTheme;
+    };
+    settings.cursor.size = cursorSize;
     settings.session.default = "Umbriel";
   };
 }
