@@ -9,7 +9,7 @@ radius_bottom_left = 0
 radius_bottom_right = 0
 concave_edge_corners = false
 start = ["control-center", "workspaces"]
-center = ["clock", "weather"]
+center = ["clock", "weather", "privacy"]
 end = [
     "tray",
     "notifications",
@@ -27,6 +27,10 @@ format = "{:%-d %A %-I:%M %p}"
 [widget.weather]
 show_condition = false
 show_temperature = false
+
+[widget.privacy]
+type = "privacy"
+hide_inactive = true
 
 [widget.workspaces]
 hide_when_empty = true
@@ -68,6 +72,10 @@ default_view = "all"
 
 [shell.screenshot]
 annotate = true
+
+[osd.kinds]
+media = false
+privacy = false
 
 [lockscreen]
 enabled = true
