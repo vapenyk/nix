@@ -12,6 +12,7 @@
       "io.github.flattool.Warehouse"
       "io.github.kolunmi.Bazaar"
       "it.mijorus.gearlever"
+      "com.ranfdev.DistroShelf"
     ];
   };
 
