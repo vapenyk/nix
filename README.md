@@ -2,12 +2,12 @@
 
 [Українська інструкція](README.uk.md)
 
-My NixOS configuration for two Intel laptops. Both use Umbriel, Noctalia, Kitty, zsh, and Luciole. They share PipeWire, Flatpak, and Distrobox on rootless Podman.
+My NixOS configuration for two Intel laptops. Both use Umbriel, Noctalia, Kitty, zsh, and Luciole. They share PipeWire, Flatpak, Distrobox on rootless Podman, Handy dictation, and Ollama with Vulkan.
 
 | Profile | Laptop | Extras |
 | --- | --- | --- |
 | [`lavender-mist`](hosts/lavender-mist/default.nix) | Intel Core i5-1035G4 | Lower build parallelism |
-| [`lavender`](hosts/lavender/default.nix) | ASUS Vivobook S 15 S5506MA, Core Ultra 5 125H | Steam, Gamescope, MangoHud, QEMU, and Ollama Vulkan |
+| [`lavender`](hosts/lavender/default.nix) | ASUS Vivobook S 15 S5506MA, Core Ultra 5 125H | Steam, Gamescope, MangoHud, and QEMU |
 
 ## Install
 
@@ -36,6 +36,8 @@ just home
 
 Log out and back in to pick up the desktop settings. **Super+/** opens the keybinding guide. If Home Manager reports duplicate packages, use `nix profile list` to identify the entries it names before removing them and retrying.
 
+Handy starts with the graphical session through `handy.service`. Open Handy from the launcher to download a speech recognition model. Tap **Right Alt** to start or stop dictation.
+
 ## Daily commands
 
 Run these from `~/nix`. Host-specific commands use the current hostname unless you pass a profile explicitly.
@@ -49,7 +51,7 @@ Run these from `~/nix`. Host-specific commands use the current hostname unless y
 | `just home` | Apply user packages and Flatpak apps without `sudo`. |
 | `just update` | Update Nixpkgs, Home Manager, and nix-flatpak in `flake.lock`. |
 
-After updating dependencies, run `just build`, then `just switch` or `just boot`, and `just home`. Keep the same `flake.lock` on both laptops to use the same dependency revisions.
+Rebuild and Home Manager commands use the revisions in `flake.lock`. After updating dependencies, run `just build`, then `just switch` or `just boot`, and `just home`. Keep the same lock file on both laptops to use the same revisions. A weekly user timer updates the managed Flatpak apps.
 
 If the new desktop fails, hold **Space** at boot to open systemd-boot and select the previous generation. **Ctrl+Alt+F3** opens a text console if the system is running.
 
@@ -62,6 +64,6 @@ If the new desktop fails, hold **Space** at boot to open systemd-boot and select
 | [`home.nix`](home.nix) | User packages and the Flatpak app list. |
 | [`dotfiles/`](dotfiles/) | App settings. `link/` stays linked to the repo. `copy/` seeds local files that apps and users can edit. |
 
-Bootstrap creates `local.nix` and `hardware-configuration.nix` for each laptop. Git ignores both. Preview dotfile changes with `./dotfiles/dots check` and apply them with `./dotfiles/dots apply`. Per-laptop display settings live in `~/.config/umbriel/outputs.toml`.
+Bootstrap creates `local.nix` and `hardware-configuration.nix` for each laptop. Git ignores both, and Nix copies them into the readable `/nix/store` during builds. Keep secrets outside the repository. Preview dotfile changes with `./dotfiles/dots check` and apply them with `./dotfiles/dots apply`. Per-laptop display settings live in `~/.config/umbriel/outputs.toml`.
 
 See [maintenance notes](docs/notes.md) for display setup, desktop input updates, Cachix, and optional tools.

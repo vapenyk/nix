@@ -10,9 +10,9 @@ Edit `~/.config/umbriel/outputs.toml` for this laptop. The Umbriel Displays plug
 
 Chromium takes its flags from `commandLineArgs` in `modules/base.nix`. If you customized `~/.config/chromium-flags.conf`, move your custom flags there and merge any additional features into the existing `--enable-features` list.
 
-## Vivobook graphics and Ollama
+## Ollama and graphics
 
-The `lavender` profile selects the `xe` driver for the Intel GPU with PCI ID `7d55`. It also runs `ollama-vulkan` at startup on `127.0.0.1:11434`, with integrated GPU support enabled and a default context length of 32560 tokens. Download models separately with `ollama pull <model>`. The [Vivobook profile](../hosts/lavender/default.nix) imports the [Ollama module](../modules/ai.nix).
+Both profiles import the [AI module](../modules/ai.nix), which starts `ollama-vulkan` on `127.0.0.1:11434` once the primary Intel GPU is ready. The default context length is 32560 tokens. Download models separately with `ollama pull <model>`. The [Vivobook profile](../hosts/lavender/default.nix) selects the `xe` driver for the Intel GPU with PCI ID `7d55`.
 
 ## Games and virtual machines
 
@@ -53,7 +53,7 @@ Both profiles use the Umbriel portal for screen sharing and Luciole for file dia
 Check the desktop stack from your terminal:
 
 ```sh
-systemctl --user status noctalia pipewire wireplumber
+systemctl --user status noctalia pipewire wireplumber handy
 wpctl status
 podman info
 ```

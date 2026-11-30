@@ -2,12 +2,12 @@
 
 [English README](README.md)
 
-Моя конфігурація NixOS для двох ноутбуків Intel. На обох використовую Umbriel, Noctalia, Kitty, zsh і Luciole. Спільні компоненти — PipeWire, Flatpak і Distrobox на Podman без root.
+Моя конфігурація NixOS для двох ноутбуків Intel. На обох використовую Umbriel, Noctalia, Kitty, zsh і Luciole. Обидва ноутбуки мають PipeWire, Flatpak, Distrobox на Podman без root, диктування через Handy та Ollama з Vulkan.
 
 | Профіль | Ноутбук | Додатково |
 | --- | --- | --- |
 | [`lavender-mist`](hosts/lavender-mist/default.nix) | Intel Core i5-1035G4 | Обмеження паралельної збірки |
-| [`lavender`](hosts/lavender/default.nix) | ASUS Vivobook S 15 S5506MA, Core Ultra 5 125H | Steam, Gamescope, MangoHud, QEMU та Ollama Vulkan |
+| [`lavender`](hosts/lavender/default.nix) | ASUS Vivobook S 15 S5506MA, Core Ultra 5 125H | Steam, Gamescope, MangoHud і QEMU |
 
 ## Встановлення
 
@@ -36,6 +36,8 @@ just home
 
 Вийди із сеансу й увійди знову, щоб підхопити налаштування робочого столу. **Super+/** відкриває підказку з комбінаціями клавіш. Якщо Home Manager повідомить про дублікати пакетів, знайди вказані записи через `nix profile list`, видали їх і повтори команду.
 
+Handy запускається разом із графічним сеансом через `handy.service`. Відкрий Handy з меню застосунків, щоб завантажити модель розпізнавання мовлення. Натискай **правий Alt**, щоб почати або зупинити диктування.
+
 ## Повсякденні команди
 
 Запускай із `~/nix`. Команди для конкретного ноутбука використовують його ім’я, якщо не вказати профіль явно.
@@ -49,7 +51,7 @@ just home
 | `just home` | Застосувати користувацькі пакети й Flatpak-застосунки без `sudo`. |
 | `just update` | Оновити Nixpkgs, Home Manager і nix-flatpak у `flake.lock`. |
 
-Після оновлення залежностей виконай `just build`, потім `just switch` або `just boot`, а також `just home`. Зберігай однаковий `flake.lock` на обох ноутбуках, щоб використовувати ті самі ревізії залежностей.
+Команди збірки й Home Manager використовують ревізії з `flake.lock`. Після оновлення залежностей виконай `just build`, потім `just switch` або `just boot`, а також `just home`. Зберігай однаковий lock-файл на обох ноутбуках, щоб використовувати ті самі ревізії. Щотижневий користувацький таймер оновлює керовані Flatpak-застосунки.
 
 Якщо новий робочий стіл не запускається, затисни **Space** під час завантаження, щоб відкрити меню systemd-boot, і вибери попереднє покоління. Якщо система працює, **Ctrl+Alt+F3** відкриває текстову консоль.
 
@@ -62,6 +64,6 @@ just home
 | [`home.nix`](home.nix) | Користувацькі пакети й список Flatpak-застосунків. |
 | [`dotfiles/`](dotfiles/) | Налаштування програм. Файли з `link/` залишаються пов’язаними з репозиторієм. `copy/` дає стартові файли для локальних змін. |
 
-Bootstrap створює `local.nix` і `hardware-configuration.nix` для кожного ноутбука. Git ігнорує обидва файли. Переглянути зміни можна через `./dotfiles/dots check`, застосувати — через `./dotfiles/dots apply`. Налаштування дисплеїв цього ноутбука зберігаються в `~/.config/umbriel/outputs.toml`.
+Bootstrap створює `local.nix` і `hardware-configuration.nix` для кожного ноутбука. Git ігнорує обидва файли, а Nix під час збірки копіює їх у доступний для читання `/nix/store`. Зберігай секрети поза репозиторієм. Переглянути зміни можна через `./dotfiles/dots check`, застосувати — через `./dotfiles/dots apply`. Налаштування дисплеїв цього ноутбука зберігаються в `~/.config/umbriel/outputs.toml`.
 
 У [нотатках з обслуговування](docs/notes.md) є налаштування дисплеїв, оновлення компонентів робочого столу, Cachix і додаткові інструменти.
