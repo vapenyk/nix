@@ -36,15 +36,17 @@
   };
   zramSwap = {
     enable = true;
-    memoryPercent = 100;
-    algorithm = "zstd";
+    memoryPercent = 50;
+    memoryMax = 8 * 1024 * 1024 * 1024;
+    algorithm = "lzo-rle";
     priority = 100;
   };
   boot.kernelParams = [ "zswap.enabled=0" ];
   boot.kernel.sysctl = {
-    "vm.swappiness" = 150;
+    "vm.swappiness" = 1;
     "vm.page-cluster" = 0;
-    "vm.vfs_cache_pressure" = 50;
+    "vm.watermark_boost_factor" = 0;
+    "vm.watermark_scale_factor" = 125;
   };
 
   security.rtkit.enable = true;

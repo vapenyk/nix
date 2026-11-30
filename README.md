@@ -9,6 +9,12 @@ My NixOS configuration for two Intel laptops. Both use Umbriel, Noctalia, Kitty,
 | [`lavender-mist`](hosts/lavender-mist/default.nix) | Intel Core i5-1035G4 | Lower build parallelism |
 | [`lavender`](hosts/lavender/default.nix) | ASUS Vivobook S 15 S5506MA, Core Ultra 5 125H | Steam, Gamescope, MangoHud, and QEMU |
 
+## Memory tuning for local AI
+
+To reduce desktop stutter while running local AI models, both laptops use zram with `lzo-rle` compression, sized to half of RAM and capped at 8 GiB. With `vm.swappiness = 1`, Linux favors reclaiming file cache over swapping out application memory.
+
+[Shared NixOS settings](modules/base.nix) · [Omarchy's tuning and measurements](https://github.com/omacom/omarchy/pull/20033)
+
 ## Install
 
 Back up your files before partitioning. Use the graphical NixOS installer in UEFI mode with Secure Boot off. Choose **No desktop**, create your user, and boot into the installed system. Before running bootstrap, check that the EFI partition is mounted at `/boot` with `findmnt /boot` and connect to the internet. For Wi-Fi on a NetworkManager setup, use `nmtui`.
