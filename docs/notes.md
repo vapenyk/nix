@@ -53,7 +53,7 @@ Both profiles use the Umbriel portal for screen sharing and Luciole for file dia
 Check the desktop stack from your terminal:
 
 ```sh
-systemctl --user status noctalia pipewire wireplumber handy
+systemctl --user status noctalia pipewire wireplumber
 wpctl status
 podman info
 ```

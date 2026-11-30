@@ -23,6 +23,7 @@
     opencode
     codex
     gh
+    handy
     nil
     nixd
     pinentry-qt

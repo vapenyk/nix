@@ -36,7 +36,7 @@ just home
 
 Log out and back in to pick up the desktop settings. **Super+/** opens the keybinding guide. If Home Manager reports duplicate packages, use `nix profile list` to identify the entries it names before removing them and retrying.
 
-Handy starts with the graphical session through `handy.service`. Open Handy from the launcher to download a speech recognition model. Tap **Right Alt** to start or stop dictation.
+Home Manager installs Handy, and Umbriel starts it at login. Open Handy from the launcher to download a speech recognition model. Tap **Right Alt** to start or stop dictation.
 
 ## Daily commands
 

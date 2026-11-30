@@ -8,6 +8,7 @@ files = ["outputs.toml", "noctalia.toml"]
 [general]
 show_cheatsheet = false
 xwayland_native_resolution = true
+autostart = ["handy --start-hidden"]
 
 [layout]
 mode = "dwindle"
