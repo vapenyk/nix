@@ -28,6 +28,7 @@ theme = "Bibata-Modern-Classic"
 size = 24
 
 [keybinds]
+# "Ctrl+Alt+D" = { action = "spawn /home/vapenyk/git_repos/wayland-dictation/target/debug/wayland-dictation toggle --experimental", repeat = false }
 
 # Applications and session
 "Alt_R" = { release = "spawn handy --toggle-transcription" }
