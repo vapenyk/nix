@@ -2,6 +2,7 @@
 all_compile = false
 
 [tools]
+"aqua:Gaurav-Gosain/tuios" = "latest"
 bun = "latest"
 claude = "latest"
 codex = "latest"
