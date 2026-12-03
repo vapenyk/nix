@@ -25,6 +25,7 @@ in
   programs.umbriel.enable = true;
   programs.luciole.enable = true;
   services.gvfs.enable = true;
+  services.udisks2.enable = true;
   services.oo7.enable = true;
 
   services.displayManager.noctalia-greeter = {
@@ -74,16 +75,6 @@ in
       "gtk"
     ];
     "org.freedesktop.impl.portal.Secret" = [ "oo7-portal" ];
-  };
-
-  # Prepare user directories and mount removable drives.
-  systemd.user.services.udiskie = {
-    description = "Automatically mount removable drives";
-    wantedBy = [ "graphical-session.target" ];
-    partOf = [ "graphical-session.target" ];
-    after = [ "graphical-session.target" ];
-    path = [ pkgs.xdg-utils ];
-    serviceConfig.ExecStart = "${pkgs.udiskie}/bin/udiskie --automount --notify --no-tray";
   };
 
   systemd.user.services.xdg-user-dirs = {
