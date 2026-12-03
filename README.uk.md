@@ -70,7 +70,7 @@ Home Manager встановлює Handy, а Umbriel запускає його п
 | --- | --- |
 | [`hosts/`](hosts/) | Налаштування ноутбуків і підключення модулів. |
 | [`modules/`](modules/) | Спільні системні інструменти в `base.nix`, застосунки в `desktop-apps.nix`, служби робочого столу в `desktop.nix` та окремі модулі. |
-| [`home.nix`](home.nix) | Користувацькі пакети, зокрема Starship і Chromium, та список Flatpak-застосунків. |
+| [`home/default.nix`](home/default.nix) | Користувацькі пакети, зокрема Starship і Chromium, та список Flatpak-застосунків. |
 | [`dotfiles/link/.config/mise/config.toml`](dotfiles/link/.config/mise/config.toml) | Глобальні інструменти розробки під керуванням mise. |
 | [`dotfiles/`](dotfiles/) | Налаштування програм. Файли з `link/` залишаються пов’язаними з репозиторієм. `copy/` дає стартові файли для локальних змін. |
 

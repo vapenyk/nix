@@ -4,11 +4,13 @@
 
 ## Display settings
 
-Edit `~/.config/umbriel/outputs.toml` for this laptop. The Umbriel Displays plugin is enabled on `lavender` and disabled on `lavender-mist`. To enable it, set `home.umbrielDisplays = true;` in the host's `default.nix` and run `just home`. Add the Umbriel Displays widget to Noctalia or open the panel with `noctalia msg panel-toggle prponkshe/umbriel-displays:panel`.
+Edit `~/.config/umbriel/outputs.toml` for this laptop. Open Umbriel Displays with **Super+Shift+M** or add its widget to the Noctalia bar.
+
+The plugin is enabled on both laptops. To change the enabled plugins, edit the list in [home/noctalia-plugins.nix](../home/noctalia-plugins.nix), run `just home`, and reload Noctalia with `noctalia msg config-reload`. Noctalia fetches the official and community sources from Git. After switching a plugin source, restart Noctalia with `systemctl --user restart noctalia.service` if the panel is still unavailable.
 
 ## Chromium flags
 
-Chromium is installed by Home Manager. Edit `commandLineArgs` in [home.nix](../home.nix) and run `just home` to apply changes. If you migrate flags from `~/.config/chromium-flags.conf`, merge any additional features into the existing `--enable-features` list.
+Chromium is installed by Home Manager. Edit `commandLineArgs` in [home/default.nix](../home/default.nix) and run `just home` to apply changes. If you migrate flags from `~/.config/chromium-flags.conf`, merge any additional features into the existing `--enable-features` list.
 
 ## Ollama and graphics
 

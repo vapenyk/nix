@@ -70,7 +70,7 @@ If the new desktop fails, hold **Space** at boot to open systemd-boot and select
 | --- | --- |
 | [`hosts/`](hosts/) | Laptop-specific settings and module imports. |
 | [`modules/`](modules/) | Shared system tools in `base.nix`, desktop apps in `desktop-apps.nix`, desktop services in `desktop.nix`, and feature modules. |
-| [`home.nix`](home.nix) | User packages, including Starship and Chromium, and the Flatpak app list. |
+| [`home/default.nix`](home/default.nix) | User packages, including Starship and Chromium, and the Flatpak app list. |
 | [`dotfiles/link/.config/mise/config.toml`](dotfiles/link/.config/mise/config.toml) | Global development tools managed by mise. |
 | [`dotfiles/`](dotfiles/) | App settings. `link/` stays linked to the repo. `copy/` seeds local files that apps and users can edit. |
 
