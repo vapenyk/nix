@@ -1,11 +1,12 @@
+# Install tools for running and managing QEMU guests.
 { pkgs, ... }:
 
 {
   environment.systemPackages = with pkgs; [
-    vm-curator
-    qemu
     passt
+    qemu
     swtpm
     virt-viewer
+    vm-curator
   ];
 }

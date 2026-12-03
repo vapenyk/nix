@@ -1,3 +1,4 @@
+# Install apps for the laptop user.
 { pkgs, ... }:
 
 {
@@ -8,7 +9,9 @@
   services.flatpak = {
     enable = true;
     update.auto.enable = true;
-    overrides.settings.global.Environment.XCURSOR_PATH = "/run/host/user-share/icons:/run/host/share/icons";
+    # Make host cursor themes visible inside Flatpaks.
+    overrides.settings.global.Environment.XCURSOR_PATH =
+      "/run/host/user-share/icons:/run/host/share/icons";
     packages = [
       "com.github.tchx84.Flatseal"
       "io.github.flattool.Warehouse"
@@ -19,17 +22,22 @@
   };
 
   home.packages = with pkgs; [
+    # Terminal and development tools.
     bat
     btop
     fastfetch
-    handy
     nil
     nixd
     starship
+    zed-editor
+
+    # Desktop apps.
+    caligula
+    handy
     telegram-desktop
     vesktop
-    caligula
-    zed-editor
+
+    # Enable native Wayland and hardware video acceleration.
     (chromium.override {
       commandLineArgs = pkgs.lib.concatStringsSep " " [
         "--ozone-platform=wayland"

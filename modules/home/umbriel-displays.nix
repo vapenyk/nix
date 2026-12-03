@@ -1,3 +1,4 @@
+# Register the Noctalia display plugin on supported hosts.
 {
   config,
   inputs,

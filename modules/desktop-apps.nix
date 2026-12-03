@@ -1,3 +1,4 @@
+# Install the everyday apps and tools for both desktops.
 { pkgs, ... }:
 
 {

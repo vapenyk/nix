@@ -1,3 +1,4 @@
+# Template for the installer account and machine-local overrides.
 {
   # The ignored local.nix is copied to the world-readable /nix/store. Keep secrets outside this repository.
   username = "YOUR_USERNAME";

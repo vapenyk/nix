@@ -1,3 +1,4 @@
+# Install Steam, Gamescope, and the performance overlay.
 { lib, pkgs, ... }:
 
 {

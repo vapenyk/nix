@@ -1,3 +1,4 @@
+# Set up the Umbriel session, greeter, and desktop integration.
 {
   config,
   inputs,
@@ -16,6 +17,7 @@ in
     inputs.luciole.nixosModules.default
   ];
 
+  # Start the desktop shell with Umbriel.
   programs.noctalia = {
     enable = true;
     systemd.enable = true;
@@ -25,6 +27,17 @@ in
   services.gvfs.enable = true;
   services.oo7.enable = true;
 
+  services.displayManager.noctalia-greeter = {
+    enable = true;
+    cursorTheme = {
+      package = pkgs.bibata-cursors;
+      name = cursorTheme;
+    };
+    settings.cursor.size = cursorSize;
+    settings.session.default = "Umbriel";
+  };
+
+  # Share appearance defaults across desktop apps.
   environment.systemPackages = [ pkgs.bibata-cursors ];
   xdg.icons.fallbackCursorThemes = [ cursorTheme ];
 
@@ -48,6 +61,22 @@ in
     ];
   };
 
+  # Route file dialogs and secrets to the session backends.
+  xdg.mime.defaultApplications."inode/directory" = [ "dev.noctalia.luciole.desktop" ];
+  xdg.portal.extraPortals = [ config.programs.luciole.package ];
+  xdg.portal.config.umbriel = {
+    default = [
+      "umbriel"
+      "gtk"
+    ];
+    "org.freedesktop.impl.portal.FileChooser" = [
+      "luciole"
+      "gtk"
+    ];
+    "org.freedesktop.impl.portal.Secret" = [ "oo7-portal" ];
+  };
+
+  # Prepare user directories and mount removable drives.
   systemd.user.services.udiskie = {
     description = "Automatically mount removable drives";
     wantedBy = [ "graphical-session.target" ];
@@ -65,29 +94,5 @@ in
       Type = "oneshot";
       ExecStart = "${pkgs.xdg-user-dirs}/bin/xdg-user-dirs-update";
     };
-  };
-
-  xdg.mime.defaultApplications."inode/directory" = [ "dev.noctalia.luciole.desktop" ];
-  xdg.portal.extraPortals = [ config.programs.luciole.package ];
-  xdg.portal.config.umbriel = {
-    default = [
-      "umbriel"
-      "gtk"
-    ];
-    "org.freedesktop.impl.portal.FileChooser" = [
-      "luciole"
-      "gtk"
-    ];
-    "org.freedesktop.impl.portal.Secret" = [ "oo7-portal" ];
-  };
-
-  services.displayManager.noctalia-greeter = {
-    enable = true;
-    cursorTheme = {
-      package = pkgs.bibata-cursors;
-      name = cursorTheme;
-    };
-    settings.cursor.size = cursorSize;
-    settings.session.default = "Umbriel";
   };
 }

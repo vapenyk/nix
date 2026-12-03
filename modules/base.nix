@@ -1,3 +1,4 @@
+# Set the shared system defaults for both laptops.
 {
   config,
   lib,
@@ -5,34 +6,24 @@
   ...
 }:
 {
+  # Boot and kernel.
   boot.loader.systemd-boot.enable = true;
   boot.loader.systemd-boot.configurationLimit = 10;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
-  nix.gc = {
-    automatic = true;
-    dates = "weekly";
-    options = "--delete-older-than 30d";
-  };
-
-  nix.settings = import ./nix-settings.nix;
-
-  networking.networkmanager.enable = true;
-  hardware.bluetooth.enable = true;
-  services.upower.enable = true;
-  services.power-profiles-daemon.enable = lib.mkDefault (!config.services.tuned.enable);
-
-  time.timeZone = lib.mkDefault "Europe/Kyiv";
-  i18n.defaultLocale = lib.mkDefault "en_US.UTF-8";
-  programs.zsh.enable = true;
-  users.defaultUserShell = pkgs.zsh;
+  # Intel hardware and laptop power.
   hardware.enableRedistributableFirmware = true;
   hardware.cpu.intel.updateMicrocode = true;
   hardware.graphics = {
     enable = true;
     extraPackages = [ pkgs.intel-media-driver ];
   };
+  hardware.bluetooth.enable = true;
+  services.upower.enable = true;
+  services.power-profiles-daemon.enable = lib.mkDefault (!config.services.tuned.enable);
+
+  # Limit swapping during local AI workloads.
   zramSwap = {
     enable = true;
     memoryPercent = 50;
@@ -48,6 +39,18 @@
     "vm.watermark_scale_factor" = 125;
   };
 
+  # Nix cache and garbage collection.
+  nix.settings = import ./nix-settings.nix;
+
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 30d";
+  };
+
+  networking.networkmanager.enable = true;
+
+  # Audio and Bluetooth headset support.
   security.rtkit.enable = true;
   services.pipewire = {
     enable = true;
@@ -56,6 +59,7 @@
     wireplumber.enable = true;
   };
 
+  # App compatibility and containers.
   services.flatpak.enable = true;
   programs.nix-ld.enable = true;
   programs.nix-ld.libraries = with pkgs; [
@@ -71,15 +75,20 @@
     binfmt = true;
   };
   virtualisation.podman.enable = true;
+
+  # Locale, shell, and session defaults.
+  time.timeZone = lib.mkDefault "Europe/Kyiv";
+  i18n.defaultLocale = lib.mkDefault "en_US.UTF-8";
+  programs.zsh.enable = true;
+  users.defaultUserShell = pkgs.zsh;
   xdg.terminal-exec.enable = true;
-
   environment.sessionVariables.PATH = [ "$HOME/.local/share/mise/shims" ];
-
   environment.variables = {
     EDITOR = "micro";
     SSH_AUTH_SOCK = "$XDG_RUNTIME_DIR/rbw/ssh-agent-socket";
   };
 
+  # Expose the rbw agent to systemd user services.
   environment.etc."environment.d/60-rbw.conf".text = ''
     SSH_AUTH_SOCK=$XDG_RUNTIME_DIR/rbw/ssh-agent-socket
   '';
@@ -91,34 +100,39 @@
   ];
 
   environment.systemPackages = with pkgs; [
+    # Build and packaging tools.
     autoconf
     automake
     binutils
     bison
-    curl
     debugedit
-    distrobox
     fakeroot
-    file
     flex
-    fzf
     gcc
     gettext
-    git
     gnumake
     groff
-    intel-gpu-tools
-    just
     libtool
-    libva-utils
     m4
+    pkg-config
+
+    # Shell and development tools.
+    curl
+    file
+    fzf
+    git
+    just
     micro
     mise
     nano
+    python3
+
+    # Containers, hardware diagnostics, and desktop utilities.
+    distrobox
+    intel-gpu-tools
+    libva-utils
     pavucontrol
     pinentry-qt
-    pkg-config
-    python3
     rbw
   ];
 }

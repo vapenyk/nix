@@ -1,6 +1,5 @@
+# Configure the Vivobook for Intel Xe, gaming, and virtual machines.
 {
-  home.umbrielDisplays = true;
-
   nixos =
     { pkgs, ... }:
     {
@@ -13,6 +12,7 @@
         ../../modules/virtualization.nix
       ];
 
+      # Select Xe for the integrated GPU.
       boot.kernelParams = [
         "i915.force_probe=!7d55"
         "xe.force_probe=7d55"
@@ -27,4 +27,7 @@
       ];
       environment.systemPackages = [ pkgs.libvpl ];
     };
+
+  # Show the display controls in Noctalia.
+  home.umbrielDisplays = true;
 }

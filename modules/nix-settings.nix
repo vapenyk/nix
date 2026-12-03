@@ -1,3 +1,4 @@
+# Share flake and Noctalia cache settings with bootstrap.
 {
   experimental-features = [
     "nix-command"

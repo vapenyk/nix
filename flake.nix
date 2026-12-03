@@ -1,3 +1,4 @@
+# Build NixOS and Home Manager profiles for both laptops.
 {
   description = "Noctalia on two Intel laptops";
 
@@ -25,6 +26,8 @@
       hostDirectory = host: ./hosts + "/${host}";
       localFile = host: hostDirectory host + "/local.nix";
       hostConfig = host: import (hostDirectory host + "/default.nix");
+
+      # Build a standalone home activation for the local account.
       mkHome =
         host:
         let
@@ -44,6 +47,8 @@
             }
           ];
         };
+
+      # Combine the system base with the selected host.
       mkLaptop =
         host:
         nixpkgs.lib.nixosSystem {

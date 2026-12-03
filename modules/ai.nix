@@ -1,3 +1,4 @@
+# Run Ollama on the Intel GPU through Vulkan.
 { pkgs, utils, ... }:
 
 let
@@ -9,7 +10,7 @@ in
     SUBSYSTEM=="drm", KERNEL=="renderD*", ATTRS{vendor}=="0x8086", ATTRS{boot_vga}=="1", TAG+="systemd", ENV{SYSTEMD_ALIAS}+="${renderAlias}"
   '';
 
-  # Ollama probes for GPUs at startup, before the Intel render node may be ready.
+  # Wait for the Intel render node before probing GPUs.
   systemd.services.ollama = {
     requires = [ renderDevice ];
     after = [ renderDevice ];

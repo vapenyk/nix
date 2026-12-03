@@ -1,6 +1,5 @@
+# Configure the older Intel laptop with lower build parallelism.
 {
-  home.umbrielDisplays = false;
-
   nixos = {
     imports = [
       ./hardware-configuration.nix
@@ -9,9 +8,13 @@
       ../../modules/desktop-apps.nix
     ];
 
+    # Limit concurrent builds on the older CPU.
     nix.settings = {
       max-jobs = 1;
       cores = 4;
     };
   };
+
+  # Keep the display plugin disabled on this laptop.
+  home.umbrielDisplays = false;
 }
