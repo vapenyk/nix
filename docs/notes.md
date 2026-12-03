@@ -8,7 +8,7 @@ Edit `~/.config/umbriel/outputs.toml` for this laptop. The Umbriel Displays plug
 
 ## Chromium flags
 
-Chromium takes its flags from `commandLineArgs` in `modules/base.nix`. If you customized `~/.config/chromium-flags.conf`, move your custom flags there and merge any additional features into the existing `--enable-features` list.
+Chromium takes its flags from `commandLineArgs` in `home.nix`. If you customized `~/.config/chromium-flags.conf`, move your custom flags there and merge any additional features into the existing `--enable-features` list.
 
 ## Ollama and graphics
 

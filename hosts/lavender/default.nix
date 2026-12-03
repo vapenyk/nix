@@ -8,6 +8,7 @@
         ./hardware-configuration.nix
         ../../modules/ai.nix
         ../../modules/desktop.nix
+        ../../modules/desktop-apps.nix
         ../../modules/gaming.nix
         ../../modules/virtualization.nix
       ];

@@ -30,3 +30,15 @@ alias l='ls -CF'
 mkcd() {
   mkdir -p -- "$1" && cd -- "$1"
 }
+
+if (( $+commands[mise] )); then
+  eval "$(mise activate zsh)"
+fi
+
+if (( $+commands[fzf] )); then
+  source <(fzf --zsh)
+fi
+
+if (( $+commands[starship] )); then
+  eval "$(starship init zsh)"
+fi

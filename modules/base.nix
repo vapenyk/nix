@@ -26,11 +26,6 @@
   time.timeZone = lib.mkDefault "Europe/Kyiv";
   i18n.defaultLocale = lib.mkDefault "en_US.UTF-8";
   programs.zsh.enable = true;
-  programs.zsh.interactiveShellInit = ''
-    eval "$(mise activate zsh)"
-    source <(${lib.getExe pkgs.fzf} --zsh)
-  '';
-  programs.starship.enable = true;
   users.defaultUserShell = pkgs.zsh;
   hardware.enableRedistributableFirmware = true;
   hardware.cpu.intel.updateMicrocode = true;
@@ -98,17 +93,13 @@
   environment.systemPackages = with pkgs; [
     autoconf
     automake
-    bat
     binutils
     bison
-    btop
     curl
     debugedit
     distrobox
     fakeroot
-    fastfetch
     file
-    firefox
     flex
     fzf
     gcc
@@ -116,34 +107,18 @@
     git
     gnumake
     groff
-    imv
     intel-gpu-tools
-    jq
     just
-    kitty
     libtool
     libva-utils
     m4
     micro
     mise
-    mpv
     nano
     pavucontrol
     pinentry-qt
     pkg-config
     python3
     rbw
-    ripgrep
-    wl-clipboard
-    zed-editor
-    (chromium.override {
-      commandLineArgs = lib.concatStringsSep " " [
-        "--ozone-platform=wayland"
-        "--enable-gpu-rasterization"
-        "--enable-zero-copy"
-        "--ignore-gpu-blocklist"
-        "--enable-features=AcceleratedVideoDecodeLinuxGL,AcceleratedVideoDecodeLinuxZeroCopyGL,AcceleratedVideoEncoder,WaylandWindowDecorations"
-      ];
-    })
   ];
 }
