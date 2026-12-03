@@ -14,7 +14,4 @@
       cores = 4;
     };
   };
-
-  # Keep the display plugin disabled on this laptop.
-  home.umbrielDisplays = false;
 }

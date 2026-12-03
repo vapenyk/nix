@@ -27,7 +27,4 @@
       ];
       environment.systemPackages = [ pkgs.libvpl ];
     };
-
-  # Show the display controls in Noctalia.
-  home.umbrielDisplays = true;
 }

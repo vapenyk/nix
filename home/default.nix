@@ -1,7 +1,9 @@
-# Install apps for the laptop user.
+# Configure the laptop user's Home Manager profile.
 { pkgs, ... }:
 
 {
+  imports = [ ./noctalia-plugins.nix ];
+
   home.stateVersion = "26.05";
 
   programs.home-manager.enable = true;
