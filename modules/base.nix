@@ -8,7 +8,7 @@
 {
   # Boot and kernel.
   boot.loader.systemd-boot.enable = true;
-  boot.loader.systemd-boot.configurationLimit = 10;
+  boot.loader.systemd-boot.configurationLimit = 5;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.plymouth.enable = true;
   boot.kernelPackages = pkgs.linuxPackages_latest;
@@ -48,6 +48,8 @@
     dates = "weekly";
     options = "--delete-older-than 30d";
   };
+  systemd.services.nix-gc.serviceConfig.ExecStartPre =
+    "${lib.getExe' config.nix.package "nix-env"} --profile /nix/var/nix/profiles/system --delete-generations +15";
 
   networking.networkmanager.enable = true;
 
