@@ -96,26 +96,41 @@
   ];
 
   environment.systemPackages = with pkgs; [
+    autoconf
+    automake
     bat
+    binutils
+    bison
     btop
     curl
+    debugedit
     distrobox
+    fakeroot
     fastfetch
+    file
     firefox
+    flex
     fzf
+    gcc
+    gettext
     git
+    gnumake
+    groff
     imv
     intel-gpu-tools
     jq
     just
     kitty
+    libtool
     libva-utils
+    m4
     micro
     mise
     mpv
     nano
     pavucontrol
     pinentry-qt
+    pkg-config
     python3
     rbw
     ripgrep
