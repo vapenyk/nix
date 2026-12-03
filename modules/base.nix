@@ -12,6 +12,7 @@
   boot.loader.efi.canTouchEfiVariables = true;
   boot.plymouth.enable = true;
   boot.kernelPackages = pkgs.linuxPackages_latest;
+  system.nixos.label = config.system.nixos.release;
 
   # Intel hardware and laptop power.
   hardware.enableRedistributableFirmware = true;
