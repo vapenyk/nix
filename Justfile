@@ -11,9 +11,10 @@ build host="":
 switch host="":
     @bash scripts/nixos.sh switch "$1"
 
-# Update the locked Nixpkgs, Home Manager, and nix-flatpak revisions.
+# Update the locked Nix inputs and global mise tools.
 update:
     nix flake update nixpkgs home-manager nix-flatpak --flake path:.
+    mise upgrade --global
 
 # Stage the current laptop's configuration for the next boot.
 boot host="":

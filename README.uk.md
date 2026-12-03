@@ -55,7 +55,7 @@ Home Manager встановлює Handy, а Umbriel запускає його п
 | `just switch` | Застосувати системні зміни зараз. |
 | `just boot` | Застосувати системні зміни під час наступного завантаження. |
 | `just home` | Застосувати користувацькі пакети й Flatpak-застосунки без `sudo`. |
-| `just update` | Оновити Nixpkgs, Home Manager і nix-flatpak у `flake.lock`. |
+| `just update` | Оновити Nixpkgs, Home Manager і nix-flatpak у `flake.lock` та глобальні інструменти mise. |
 | `just check` | Перевірити dotfiles і обчислити локальні профілі NixOS та Home Manager. |
 
 Команди збірки й Home Manager використовують ревізії з `flake.lock`. Після оновлення залежностей виконай `just check` і `just build`, потім `just switch` або `just boot`, а також `just home`. Перевірка пропускає профілі, для яких бракує локальних файлів. Зберігай однаковий lock-файл на обох ноутбуках, щоб використовувати ті самі ревізії. Щотижневий користувацький таймер оновлює керовані Flatpak-застосунки.
