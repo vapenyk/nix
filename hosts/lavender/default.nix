@@ -17,6 +17,8 @@
         "i915.force_probe=!7d55"
         "xe.force_probe=7d55"
       ];
+      # Bring up the display before Plymouth exits.
+      boot.initrd.kernelModules = [ "xe" ];
 
       hardware.cpu.intel.npu.enable = true;
       services.intel-lpmd.enable = true;
