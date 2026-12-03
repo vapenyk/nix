@@ -26,6 +26,10 @@
   time.timeZone = lib.mkDefault "Europe/Kyiv";
   i18n.defaultLocale = lib.mkDefault "en_US.UTF-8";
   programs.zsh.enable = true;
+  programs.zsh.interactiveShellInit = ''
+    eval "$(mise activate zsh)"
+    source <(${lib.getExe pkgs.fzf} --zsh)
+  '';
   programs.starship.enable = true;
   users.defaultUserShell = pkgs.zsh;
   hardware.enableRedistributableFirmware = true;
@@ -74,6 +78,8 @@
   virtualisation.podman.enable = true;
   xdg.terminal-exec.enable = true;
 
+  environment.sessionVariables.PATH = [ "$HOME/.local/share/mise/shims" ];
+
   environment.variables = {
     EDITOR = "micro";
     SSH_AUTH_SOCK = "$XDG_RUNTIME_DIR/rbw/ssh-agent-socket";
@@ -105,6 +111,7 @@
     kitty
     libva-utils
     micro
+    mise
     mpv
     nano
     pavucontrol

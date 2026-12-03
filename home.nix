@@ -19,11 +19,6 @@
   };
 
   home.packages = with pkgs; [
-    nodejs
-    bun
-    opencode
-    codex
-    gh
     handy
     nil
     nixd

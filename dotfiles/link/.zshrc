@@ -30,7 +30,3 @@ alias l='ls -CF'
 mkcd() {
   mkdir -p -- "$1" && cd -- "$1"
 }
-
-if (( $+commands[fzf] )); then
-  source <(fzf --zsh)
-fi
