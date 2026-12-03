@@ -56,8 +56,9 @@ Run these from `~/nix`. Host-specific commands use the current hostname unless y
 | `just boot` | Apply system changes on the next boot. |
 | `just home` | Apply user packages and Flatpak apps without `sudo`. |
 | `just update` | Update Nixpkgs, Home Manager, and nix-flatpak in `flake.lock`. |
+| `just check` | Test dotfiles and evaluate local NixOS and Home Manager profiles. |
 
-Rebuild and Home Manager commands use the revisions in `flake.lock`. After updating dependencies, run `just build`, then `just switch` or `just boot`, and `just home`. Keep the same lock file on both laptops to use the same revisions. A weekly user timer updates the managed Flatpak apps.
+Rebuild and Home Manager commands use the revisions in `flake.lock`. After updating dependencies, run `just check` and `just build`, then `just switch` or `just boot`, and `just home`. The check skips profiles whose local files are missing. Keep the same lock file on both laptops to use the same revisions. A weekly user timer updates the managed Flatpak apps.
 
 If the new desktop fails, hold **Space** at boot to open systemd-boot and select the previous generation. **Ctrl+Alt+F3** opens a text console if the system is running.
 
