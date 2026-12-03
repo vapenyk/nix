@@ -10,6 +10,9 @@ show_cheatsheet = false
 xwayland_native_resolution = true
 autostart = ["handy --start-hidden"]
 
+[appearance.blur]
+radius = 10
+
 [layout]
 mode = "dwindle"
 
@@ -281,6 +284,12 @@ match.app_id = [
     '^com\.libretro\.RetroArch$',
 ]
 default_fullscreen = true
+
+# Blur behind Zed's translucent panels.
+[[window_rule]]
+match.app_id = '^dev[.]zed[.]Zed$'
+blur = true
+blur_optimized = false
 
 [[layer_rule]]
 match.namespace = '^vicinae$'
