@@ -8,7 +8,7 @@ Edit `~/.config/umbriel/outputs.toml` for this laptop. The Umbriel Displays plug
 
 ## Chromium flags
 
-Chromium takes its flags from `commandLineArgs` in `home.nix`. If you customized `~/.config/chromium-flags.conf`, move your custom flags there and merge any additional features into the existing `--enable-features` list.
+Chromium is installed by Home Manager. Edit `commandLineArgs` in [home.nix](../home.nix) and run `just home` to apply changes. If you migrate flags from `~/.config/chromium-flags.conf`, merge any additional features into the existing `--enable-features` list.
 
 ## Ollama and graphics
 
@@ -60,7 +60,7 @@ podman info
 
 ## Updating desktop inputs
 
-Noctalia, Umbriel, and Luciole track their upstream `cachix` branches. The exact revisions are pinned in `flake.lock`. To update just those three inputs, run `nix flake update noctalia umbriel luciole --flake path:.`, then build before staging a new boot generation. Greeter comes from the pinned Nixpkgs. Keep the lock file when copying the stack between laptops.
+Noctalia, Umbriel, and Luciole track their upstream `cachix` branches. The exact revisions are pinned in `flake.lock`. To update just those three inputs, run `nix flake update noctalia umbriel luciole --flake path:.`, then run `just check` and `just build` before staging a new boot generation. Greeter comes from the pinned Nixpkgs. Keep the lock file when copying the stack between laptops.
 
 ## Changing the Cachix URL or signing key
 

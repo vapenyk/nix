@@ -44,6 +44,8 @@ Log out and back in to pick up the desktop settings. **Super+/** opens the keybi
 
 Home Manager installs Handy, and Umbriel starts it at login. Open Handy from the launcher to download a speech recognition model. Tap **Right Alt** to start or stop dictation.
 
+To install the development tools listed in the global mise config, run `mise install` from `~/nix` after applying the dotfiles.
+
 ## Daily commands
 
 Run these from `~/nix`. Host-specific commands use the current hostname unless you pass a profile explicitly.
@@ -67,8 +69,9 @@ If the new desktop fails, hold **Space** at boot to open systemd-boot and select
 | Path | What it controls |
 | --- | --- |
 | [`hosts/`](hosts/) | Laptop-specific settings and module imports. |
-| [`modules/`](modules/) | Shared system packages in `base.nix`, desktop services in `desktop.nix`, and feature modules. |
-| [`home.nix`](home.nix) | User packages and the Flatpak app list. |
+| [`modules/`](modules/) | Shared system tools in `base.nix`, desktop apps in `desktop-apps.nix`, desktop services in `desktop.nix`, and feature modules. |
+| [`home.nix`](home.nix) | User packages, including Starship and Chromium, and the Flatpak app list. |
+| [`dotfiles/link/.config/mise/config.toml`](dotfiles/link/.config/mise/config.toml) | Global development tools managed by mise. |
 | [`dotfiles/`](dotfiles/) | App settings. `link/` stays linked to the repo. `copy/` seeds local files that apps and users can edit. |
 
 Bootstrap creates `local.nix` and `hardware-configuration.nix` for each laptop. Git ignores both, and Nix copies them into the readable `/nix/store` during builds. Keep secrets outside the repository. Preview dotfile changes with `./dotfiles/dots check` and apply them with `./dotfiles/dots apply`. Per-laptop display settings live in `~/.config/umbriel/outputs.toml`.
