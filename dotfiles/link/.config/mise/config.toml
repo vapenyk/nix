@@ -1,0 +1,13 @@
+[settings]
+all_compile = false
+
+[tools]
+bun = "latest"
+claude = "latest"
+codex = "latest"
+gh = "latest"
+node = "latest"
+opencode = { version = "latest", allow_builds = ["@opencode/cli"] }
+pi = "latest"
+ruby = "latest"
+rust = "latest"
