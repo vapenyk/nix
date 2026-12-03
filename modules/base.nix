@@ -58,6 +58,15 @@
   };
 
   services.flatpak.enable = true;
+  programs.nix-ld.enable = true;
+  programs.nix-ld.libraries = with pkgs; [
+    alsa-lib
+    libx11
+    libxext
+    libglvnd
+    libpulseaudio
+    stdenv.cc.cc.lib
+  ];
   programs.appimage = {
     enable = true;
     binfmt = true;
